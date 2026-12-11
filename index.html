@@ -113,8 +113,9 @@ h2{font:700 clamp(30px,4vw,42px)/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.
 .lh{padding:22px 0 0;text-align:center;font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .il{direction:rtl;font-size:clamp(26px,3.2vw,34px);line-height:1.45;margin:0}
 .w{font:inherit;color:inherit;background:none;border:0;padding:0 4px;margin:0;border-radius:8px;cursor:pointer;line-height:inherit}
-.tr{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--blue)}
-.tw{cursor:pointer;border-radius:5px;padding:0 2px}
+/* transliteration reads right to left, each word under its Hebrew word; isolate keeps every word itself left to right */
+.tr{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--blue);direction:rtl}
+.tw{cursor:pointer;border-radius:5px;padding:0 2px;unicode-bidi:isolate}
 .w.hv,.tw.hv,.w.on,.tw.on{background:var(--hi)}
 .en{margin:4px 0 0;font-size:17px}
 .hide-tr .tr,.hide-en .en{display:none}
