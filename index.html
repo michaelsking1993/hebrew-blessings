@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebrew Blessings</title>
+<meta name="claude:search" content="A searchable guide to Hebrew blessings for Shabbat, Havdalah, meals, waking and bedtime, life moments and Hanukkah. Search a moment or a food to find its blessing, then read it in Hebrew with transliteration and English, tapping any word for its meaning and root. Blue and white, like a printed siddur card; also called brachot or a bencher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and family: a few hues, lots of air, the Hebrew is the star
+   IDEA a printed blessings card you keep by the table; arrive and find the moment fast
+   COLOUR royal blue band, white page, candle gold only on flames and the selected word
+   TYPE Frank Ruhl Libre (siddur Hebrew + titles) + Assistant (transliteration, UI) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#111a3a,#eef1fb);--muted:light-dark(#55607f,#a7b0cf);--line:light-dark(#dfe4f3,#26315c);--soft:light-dark(#eef2ff,#141f4a);--blue:light-dark(#1d3fbf,#8ea6ff);--band:light-dark(#1d3fbf,#13286f);--flame:#ffb21e;--hi:light-dark(#fff1cc,#4a3a10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+.he{font-family:"Frank Ruhl Libre","Times New Roman",serif}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--band);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:center}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{margin:0 0 20px;color:#dce3ff;max-width:34em}
+.lede a,.storylink{color:#fff;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:6px;color:#dce3ff;font-weight:600;text-decoration:none;margin:0 0 12px;min-height:40px}
+.back:hover{color:#fff}
+.nights{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nights span{color:#dce3ff;margin-right:6px;font-weight:600}
+.nights button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font:600 16px Assistant,sans-serif;cursor:pointer}
+.nights button[aria-pressed=true]{background:#fff;color:#1d3fbf;border-color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,.tw:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.how{margin:12px 0 0;font-size:15px;color:#dce3ff}
+.menorah{width:100%;height:auto;display:block;max-height:260px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1)}50%{transform:scale(.94,1.07)}100%{transform:scale(1.04,.96)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+
+/* search */
+.search{position:relative;max-width:720px}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#55607f;pointer-events:none}
+.search input{width:100%;border:0;border-radius:999px;background:#fff;color:#111a3a;font:500 19px Assistant,sans-serif;padding:16px 20px 16px 52px;box-shadow:0 6px 24px #0b123033}
+.search input::placeholder{color:#7a84a3}
+.search input:focus-visible{outline:0;box-shadow:0 0 0 3px var(--flame),0 6px 24px #0b123033}
+.kicker{font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#dce3ff;margin:22px 0 8px}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:960px}
+.nowc{display:block;text-align:left;background:#ffffff14;border:1px solid #ffffff40;border-radius:14px;padding:12px 16px;color:#fff;font:inherit;cursor:pointer}
+.nowc:hover{background:#ffffff26}
+.nowc b{display:block;font-size:18px}
+.nowc span{display:block;color:#dce3ff;font-size:15px;line-height:1.4}
+
+/* home */
+.occs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.occ{border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px}
+.occ-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.occ h2{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:0}
+.occ h2 a{color:inherit;text-decoration:none}
+.occ h2 a:hover{color:var(--blue)}
+.occ .heS{font-size:22px;color:var(--blue);direction:rtl;white-space:nowrap}
+.occ .w2{margin:2px 0 0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 15px Assistant,sans-serif;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--blue)}
+.rh{font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.res{list-style:none;margin:0 0 28px;padding:0;max-width:860px}
+.ri{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;border-radius:6px}
+.ri:hover{background:var(--soft)}
+.ri b{font-size:19px}
+.ri .sub{grid-column:1;color:var(--muted);font-size:15px;line-height:1.4}
+.ri .heR{grid-row:1/span 2;grid-column:2;font-size:24px;color:var(--blue);direction:rtl}
+.ri mark{background:var(--hi);color:inherit;border-radius:3px}
+.food{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--hi);border-radius:14px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none;max-width:860px}
+.food b{font-size:20px;text-transform:capitalize}
+.food .arrow{color:var(--muted)}
+.food .bl{font-weight:700;color:var(--blue)}
+.food .heF{font-size:22px;direction:rtl}
+.food small{flex-basis:100%;color:var(--muted);font-size:14px}
+.empty{color:var(--muted)}
+.finder{margin-top:16px}
+.finder .search input{font-size:17px;padding:12px 18px 12px 48px}
+#ff{margin-top:12px}
+#ff .food{background:#fff;color:#111a3a}
+#ff .food .bl{color:#1d3fbf}
+#ff .food small{color:#55607f}
+
+/* occasion page */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px);scrollbar-width:none}
+.tab{flex:none;border:0;background:none;color:var(--muted);font:600 16px Assistant,sans-serif;padding:14px 12px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:48px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.tab small{display:inline-block;margin-left:6px;font-size:13px;color:var(--blue)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:18px}
+h2{font:700 clamp(30px,4vw,42px)/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.02em;margin:0}
+.when{margin:6px 0 0;color:var(--muted)}
+.heT{font-size:clamp(28px,4vw,40px);font-weight:500;color:var(--blue);direction:rtl}
+.skip{background:var(--hi);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.player{display:flex;align-items:center;gap:12px;flex:1 1 280px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative}
+.track i{position:absolute;left:0;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.ptxt{font-size:14px;color:var(--muted);white-space:nowrap}
+.tog{display:flex;gap:16px;flex-wrap:wrap}
+.tog label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--blue)}
+.lines{list-style:none;margin:0;padding:0}
+.ln{padding:14px 0 16px;border-bottom:1px solid var(--line);text-align:center}
+.ln:last-child{border-bottom:0}
+.lh{padding:22px 0 0;text-align:center;font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.il{direction:rtl;font-size:clamp(26px,3.2vw,34px);line-height:1.45;margin:0}
+.w{font:inherit;color:inherit;background:none;border:0;padding:0 4px;margin:0;border-radius:8px;cursor:pointer;line-height:inherit}
+.tr{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--blue)}
+.tw{cursor:pointer;border-radius:5px;padding:0 2px}
+.w.hv,.tw.hv,.w.on,.tw.on{background:var(--hi)}
+.en{margin:4px 0 0;font-size:17px}
+.hide-tr .tr,.hide-en .en{display:none}
+.why{margin:8px 0 0;max-width:40em}
+.more-v{margin-top:18px;color:var(--muted);font-size:15px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.next button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 16px Assistant,sans-serif;cursor:pointer;min-height:44px}
+.story{background:var(--soft)}
+.story h2{margin-bottom:6px}
+.story .sub{margin:0 0 20px;color:var(--muted);max-width:40em}
+.tl{list-style:none;margin:0;padding:0;max-width:820px}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .yr{font:700 22px/1.2 "Frank Ruhl Libre",serif;color:var(--blue);white-space:nowrap}
+.tl h3{margin:0;font-size:18px}
+.tl p{margin:2px 0 0}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* word popover */
+.pop{position:absolute;z-index:20;width:340px;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #0b123033;padding:16px 18px 14px;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s;pointer-events:none}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop.sheet{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));max-height:75vh;overflow:auto}
+.pop .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:50%}
+.pf{font-size:36px;line-height:1.2;direction:rtl;text-align:right;margin:0 36px 0 0}
+.pt{color:var(--blue);font-weight:600;margin:2px 0 0}
+.pg{font-size:20px;font-weight:700;margin:6px 0 0}
+.pd{font-size:15px;color:var(--muted);margin:2px 0 0}
+.deeper{margin-top:12px;border:0;background:var(--soft);color:var(--blue);font:600 15px Assistant,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.dd{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pop.deep .dd{display:block}
+.pop.deep .deeper{display:none}
+.row{margin:0 0 10px}
+.row b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.parts{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin-top:4px}
+.parts span{background:var(--soft);border-radius:8px;padding:2px 8px;direction:ltr;font-size:14px}
+.parts span .he{font-size:19px;margin-right:4px}
+.also a{color:var(--blue);cursor:pointer;text-decoration:underline;margin-right:10px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.w{padding:0 2px}.tr{font-size:17px}.ri .heR{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer class="band"><div class="wrap">Prototype. Ashkenazi wording; families' versions differ slightly. Word notes written by Claude: worth a check by someone who reads Hebrew. Customs for which food gets which blessing vary; ask your rabbi when it matters. No recordings yet.</div></footer>
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-label="Word"></div>
+<script>
+{
+// Word notes. One entry per word form, shaped like Coco's AI Dictionary answer (coco-extension/render.js):
+// form = as it appears, term = dictionary form, form_translation = what it means here,
+// short_gloss.disambiguator = the nuance, note = the "why should I care" line.
+// Hebrew adds root (three-letter family) and parts (prefixes and suffixes glued onto the word).
+const E = (form, translit, form_translation, o = {}) => ({form, translit, form_translation, ...o});
+const L = {
+  // ---- the blessing formula ----
+  barukh: E("בָּרוּךְ", "Baruch", "blessed", {term: "בָּרוּךְ", root: ["ב-ר-ך", "bless"], note: "Opens almost every Jewish blessing. בְּרָכָה (bracha) is \"a blessing\"."}),
+  atah: E("אַתָּה", "atah", "You", {short_gloss: {disambiguator: "you, one man"}, note: "Blessings talk to God directly, as \"you\"."}),
+  adonai: E("יְיָ", "Adonai", "the Lord", {note: "Two yods stand in for God's four-letter name, which is never said aloud. Read it as Adonai, \"my Lord\"."}),
+  eloheinu: E("אֱלֹהֵינוּ", "Eloheinu", "our God", {term: "אֱלֹהִים", parts: [["אֱלֹהֵי", "God of"], ["־ינוּ", "our"]]}),
+  melekh: E("מֶלֶךְ", "melech", "king", {root: ["מ-ל-ך", "reign"], note: "מַלְכָּה (malka) is \"queen\"."}),
+  haolam: E("הָעוֹלָם", "ha'olam", "the universe", {term: "עוֹלָם", parts: [["הָ", "the"], ["עוֹלָם", "world"]], short_gloss: {disambiguator: "the world, everything"}, note: "In the Bible עוֹלָם means \"forever\"; later it came to mean \"world\"."}),
+  asher: E("אֲשֶׁר", "asher", "who", {short_gloss: {disambiguator: "who, that, which"}}),
+  kidshanu: E("קִדְּשָׁנוּ", "kid'shanu", "made us holy", {term: "קִדֵּשׁ", parts: [["קִדְּשָׁ", "made holy"], ["־נוּ", "us"]], root: ["ק-ד-ש", "holy"], note: "Same family as kiddush and kadosh (holy)."}),
+  bemitzvotav: E("בְּמִצְוֹתָיו", "b'mitzvotav", "with His commandments", {term: "מִצְוָה", parts: [["בְּ", "with"], ["מִצְוֹת", "commandments"], ["־יו", "His"]], root: ["צ-ו-ה", "command"], note: "Mitzvah: the same word as in bar or bat mitzvah."}),
+  vetzivanu: E("וְצִוָּנוּ", "v'tzivanu", "and commanded us", {term: "צִוָּה", parts: [["וְ", "and"], ["צִוָּ", "commanded"], ["־נוּ", "us"]], root: ["צ-ו-ה", "command"]}),
+  borei: E("בּוֹרֵא", "borei", "who creates", {root: ["ב-ר-א", "create"], note: "Same root as the Bible's first verse: בְּרֵאשִׁית בָּרָא, \"in the beginning He created\"."}),
+  peri: E("פְּרִי", "p'ri", "fruit", {short_gloss: {disambiguator: "fruit (of)"}}),
+
+  // ---- Hanukkah ----
+  lehadlik: E("לְהַדְלִיק", "l'hadlik", "to light", {term: "הִדְלִיק", root: ["ד-ל-ק", "burn"], short_gloss: {disambiguator: "to kindle"}, note: "Today it's also how you say \"turn on\" the lights or the TV."}),
+  ner: E("נֵר", "ner", "light", {short_gloss: {disambiguator: "candle, lamp"}, note: "Plural נֵרוֹת (neirot). Related to מְנוֹרָה (menorah), the lamp-stand."}),
+  shel: E("שֶׁל", "shel", "of"),
+  hanukkah: E("חֲנֻכָּה", "Chanukah", "Hanukkah", {short_gloss: {disambiguator: "literally \"dedication\""}, root: ["ח-נ-ך", "dedicate"], note: "Named for the rededication of the Temple in Jerusalem, 164 BCE. Same root as חִנּוּךְ (chinuch), education."}),
+  sheasah: E("שֶׁעָשָׂה", "she'asah", "who did", {term: "עָשָׂה", parts: [["שֶׁ", "who"], ["עָשָׂה", "did, made"]], root: ["ע-שׂ-ה", "do, make"]}),
+  nisim: E("נִסִּים", "nisim", "miracles", {term: "נֵס", note: "The dreidel's letters נ ג ה ש stand for נֵס גָּדוֹל הָיָה שָׁם: \"a great miracle happened there\"."}),
+  laavoteinu: E("לַאֲבוֹתֵינוּ", "la'avoteinu", "for our ancestors", {term: "אָב", parts: [["לַ", "for"], ["אֲבוֹת", "fathers"], ["־ינוּ", "our"]], note: "אָב (av) is \"father\"; abba is the everyday \"dad\"."}),
+  bayamim: E("בַּיָּמִים", "bayamim", "in the days", {term: "יוֹם", parts: [["בַּ", "in the"], ["יָמִים", "days"]]}),
+  hahem: E("הָהֵם", "haheim", "those", {parts: [["הָ", "the"], ["הֵם", "they"]], note: "After \"the days\", Hebrew says \"the they\" to mean \"those\"."}),
+  bazman: E("בַּזְּמַן", "baz'man", "at this time", {term: "זְמַן", parts: [["בַּ", "at the"], ["זְמַן", "time"]], short_gloss: {disambiguator: "at this season of the year"}}),
+  hazeh: E("הַזֶּה", "hazeh", "this", {parts: [["הַ", "the"], ["זֶה", "this"]]}),
+  shehecheyanu: E("שֶׁהֶחֱיָנוּ", "shehecheyanu", "who kept us alive", {parts: [["שֶׁ", "who"], ["הֶחֱיָ", "kept alive"], ["־נוּ", "us"]], root: ["ח-י-ה", "live"], note: "Said for firsts: a holiday's first night, a new fruit, new clothes. Same root as l'chaim, \"to life\"."}),
+  vekiymanu: E("וְקִיְּמָנוּ", "v'kiy'manu", "and sustained us", {parts: [["וְ", "and"], ["קִיְּמָ", "kept standing"], ["־נוּ", "us"]], root: ["ק-ו-ם", "stand, rise"]}),
+  vehigianu: E("וְהִגִּיעָנוּ", "v'higianu", "and brought us", {parts: [["וְ", "and"], ["הִגִּיעָ", "made reach"], ["־נוּ", "us"]], root: ["נ-ג-ע", "touch, reach"]}),
+  lazman: E("לַזְּמַן", "laz'man", "to this time", {term: "זְמַן", parts: [["לַ", "to the"], ["זְמַן", "time"]]}),
+  haneirot: E("הַנֵּרוֹת", "haneirot", "the lights", {term: "נֵר", parts: [["הַ", "the"], ["נֵרוֹת", "lights"]]}),
+  halalu: E("הַלָּלוּ", "halalu", "these", {note: "A formal, older \"these\". Everyday Hebrew says הָאֵלֶּה (ha'eileh)."}),
+  anu: E("אָנוּ", "anu", "we", {note: "Formal. Everyday Hebrew says אֲנַחְנוּ (anachnu)."}),
+  madlikin: E("מַדְלִיקִין", "madlikin", "light", {term: "הִדְלִיק", root: ["ד-ל-ק", "burn"], short_gloss: {disambiguator: "we light, are lighting"}, note: "The ‑in ending is the rabbinic style; modern Hebrew says מַדְלִיקִים (madlikim)."}),
+  al: E("עַל", "al", "for", {short_gloss: {disambiguator: "literally \"on\""}}),
+  hanisim: E("הַנִּסִּים", "hanisim", "the miracles", {term: "נֵס", parts: [["הַ", "the"], ["נִסִּים", "miracles"]]}),
+  veal: E("וְעַל", "v'al", "and for", {parts: [["וְ", "and"], ["עַל", "for"]]}),
+  haniflaot: E("הַנִּפְלָאוֹת", "hanifla'ot", "the wonders", {parts: [["הַ", "the"], ["נִפְלָאוֹת", "wonders"]], root: ["פ-ל-א", "wonder"], note: "Modern מֻפְלָא (mufla) means \"wonderful\"."}),
+  hateshuot: E("הַתְּשׁוּעוֹת", "hat'shu'ot", "the rescues", {term: "תְּשׁוּעָה", parts: [["הַ", "the"], ["תְּשׁוּעוֹת", "rescues"]], root: ["י-שׁ-ע", "save"], short_gloss: {disambiguator: "salvations, victories"}, note: "Same root as the names Joshua and Isaiah, and as hosanna."}),
+  hamilchamot: E("הַמִּלְחָמוֹת", "hamilchamot", "the battles", {term: "מִלְחָמָה", parts: [["הַ", "the"], ["מִלְחָמוֹת", "wars"]], root: ["ל-ח-ם", "fight"]}),
+  sheasita: E("שֶׁעָשִׂיתָ", "she'asita", "that You did", {term: "עָשָׂה", parts: [["שֶׁ", "that"], ["עָשִׂיתָ", "you did"]], root: ["ע-שׂ-ה", "do, make"]}),
+  yedei: E("יְדֵי", "y'dei", "the hands of", {term: "יָד", note: "עַל יְדֵי, \"on the hands of\", means \"by, through\"."}),
+  kohanecha: E("כֹּהֲנֶיךָ", "kohanecha", "Your priests", {term: "כֹּהֵן", parts: [["כֹּהֲנֶי", "priests of"], ["־ךָ", "Your"]], note: "The Maccabees were a family of priests. Kohen is also the surname Cohen."}),
+  hakedoshim: E("הַקְּדוֹשִׁים", "hak'doshim", "holy", {term: "קָדוֹשׁ", parts: [["הַ", "the"], ["קְדוֹשִׁים", "holy ones"]], root: ["ק-ד-ש", "holy"]}),
+  vekhol: E("וְכָל", "v'chol", "and all", {parts: [["וְ", "and"], ["כָל", "all"]], short_gloss: {disambiguator: "throughout"}}),
+  shemonat: E("שְׁמוֹנַת", "sh'monat", "the eight", {term: "שְׁמוֹנֶה", short_gloss: {disambiguator: "the eight (of)"}}),
+  yemei: E("יְמֵי", "y'mei", "days of", {term: "יוֹם"}),
+  kodesh: E("קֹדֶשׁ", "kodesh", "holy", {short_gloss: {disambiguator: "holiness, something sacred"}, root: ["ק-ד-ש", "holy"]}),
+  hem: E("הֵם", "heim", "they are", {note: "Hebrew has no \"is/are\" in the present; \"they\" does the job here."}),
+  veein: E("וְאֵין", "v'ein", "and there is no", {parts: [["וְ", "and"], ["אֵין", "there isn't"]]}),
+  lanu: E("לָנוּ", "lanu", "we have", {parts: [["לָ", "to"], ["־נוּ", "us"]], note: "אֵין לָנוּ, \"there isn't to us\", is how Hebrew says \"we don't have\": there's no verb \"to have\"."}),
+  reshut: E("רְשׁוּת", "r'shut", "permission"),
+  lehishtamesh: E("לְהִשְׁתַּמֵּשׁ", "l'hishtameish", "to use", {root: ["שׁ-מ-שׁ", "serve"], note: "Same root as the shamash, the helper candle: it does the work so the other lights are never used."}),
+  bahem: E("בָּהֶם", "bahem", "them", {parts: [["בָּ", "with"], ["־הֶם", "them"]]}),
+  ela: E("אֶלָּא", "ela", "only", {short_gloss: {disambiguator: "but rather, except"}}),
+  lirotam: E("לִרְאוֹתָם", "lir'otam", "to look at them", {term: "רָאָה", parts: [["לִרְאוֹת", "to see"], ["־ָם", "them"]], root: ["ר-א-ה", "see"]}),
+  bilvad: E("בִּלְבַד", "bilvad", "alone", {parts: [["בִּ", "in"], ["לְבַד", "alone"]], short_gloss: {disambiguator: "only, nothing more"}}),
+  kedei: E("כְּדֵי", "k'dei", "in order to"),
+  lehodot: E("לְהוֹדוֹת", "l'hodot", "to thank", {root: ["י-ד-ה", "thank"], note: "Same root as תּוֹדָה (todah), \"thank you\"."}),
+  ulehallel: E("וּלְהַלֵּל", "ul'hallel", "and to praise", {parts: [["וּ", "and"], ["לְהַלֵּל", "to praise"]], root: ["ה-ל-ל", "praise"], note: "Same root as hallelujah, \"praise God\"."}),
+  leshimcha: E("לְשִׁמְךָ", "l'shimcha", "Your name", {term: "שֵׁם", parts: [["לְ", "to"], ["שִׁמְ", "name"], ["־ךָ", "Your"]]}),
+  hagadol: E("הַגָּדוֹל", "hagadol", "great", {term: "גָּדוֹל", parts: [["הַ", "the"], ["גָּדוֹל", "great, big"]], root: ["ג-ד-ל", "grow, big"], note: "The ג on the dreidel: נֵס גָּדוֹל, a great miracle."}),
+  nisecha: E("נִסֶּיךָ", "nisecha", "Your miracles", {term: "נֵס", parts: [["נִסֶּי", "miracles of"], ["־ךָ", "Your"]]}),
+  nifleotecha: E("נִפְלְאוֹתֶיךָ", "nifl'otecha", "Your wonders", {parts: [["נִפְלְאוֹתֶי", "wonders of"], ["־ךָ", "Your"]], root: ["פ-ל-א", "wonder"]}),
+  yeshuatecha: E("יְשׁוּעָתֶךָ", "y'shuatecha", "Your salvation", {term: "יְשׁוּעָה", parts: [["יְשׁוּעָתְ", "salvation of"], ["־ךָ", "Your"]], root: ["י-שׁ-ע", "save"]}),
+  maoz: E("מָעוֹז", "Ma'oz", "stronghold", {root: ["ע-ו-ז", "strength"], short_gloss: {disambiguator: "fortress"}}),
+  tzur: E("צוּר", "tzur", "rock", {note: "An old name for God: steady, a place to stand. Ma'oz Tzur is sung in English as \"Rock of Ages\"."}),
+  yeshuati: E("יְשׁוּעָתִי", "y'shuati", "my salvation", {term: "יְשׁוּעָה", parts: [["יְשׁוּעָתִ", "salvation"], ["־י", "my"]], root: ["י-שׁ-ע", "save"]}),
+  lecha: E("לְךָ", "l'cha", "to You", {parts: [["לְ", "to"], ["־ךָ", "You"]]}),
+  naeh: E("נָאֶה", "na'eh", "it is fitting", {short_gloss: {disambiguator: "fitting, also \"beautiful\""}}),
+  leshabeach: E("לְשַׁבֵּחַ", "l'shabei'ach", "to praise", {root: ["שׁ-ב-ח", "praise"], note: "Today it also means \"to compliment\" someone."}),
+  tikon: E("תִּכּוֹן", "tikon", "be restored", {root: ["כ-ו-ן", "set up, prepare"], short_gloss: {disambiguator: "may it stand firm again"}}),
+  beit: E("בֵּית", "beit", "house of", {term: "בַּיִת", note: "The letter ב (bet) is named after it."}),
+  tefilati: E("תְּפִלָּתִי", "t'filati", "my prayer", {term: "תְּפִלָּה", parts: [["תְּפִלָּתִ", "prayer"], ["־י", "my"]], root: ["פ-ל-ל", "pray"], note: "My house of prayer: the Temple in Jerusalem."}),
+  vesham: E("וְשָׁם", "v'sham", "and there", {parts: [["וְ", "and"], ["שָׁם", "there"]]}),
+  todah: E("תּוֹדָה", "todah", "thanks", {root: ["י-ד-ה", "thank"], short_gloss: {disambiguator: "a thank-offering"}, note: "Today it's simply \"thank you\"."}),
+  nezabeach: E("נְזַבֵּחַ", "n'zabei'ach", "we will offer", {root: ["ז-ב-ח", "sacrifice"], short_gloss: {disambiguator: "bring as a sacrifice"}}),
+  leet: E("לְעֵת", "l'eit", "when", {parts: [["לְ", "at"], ["עֵת", "time"]], short_gloss: {disambiguator: "at the time that"}}),
+  tachin: E("תָּכִין", "tachin", "You prepare", {root: ["כ-ו-ן", "set up, prepare"]}),
+  matbeach: E("מַטְבֵּחַ", "matbei'ach", "slaughter", {root: ["ט-ב-ח", "slaughter, cook"], note: "Same root as modern מִטְבָּח (mitbach), \"kitchen\"."}),
+  mitzar: E("מִצָּר", "mitzar", "of the foe", {parts: [["מִ", "from"], ["צָר", "enemy"]]}),
+  hamenabeach: E("הַמְנַבֵּחַ", "ham'nabei'ach", "the barking", {parts: [["הַ", "the"], ["מְנַבֵּחַ", "barking"]], root: ["נ-ב-ח", "bark"], note: "The enemy is pictured as a barking dog."}),
+  az: E("אָז", "az", "then"),
+  egmor: E("אֶגְמוֹר", "egmor", "I will complete", {root: ["ג-מ-ר", "finish"], note: "Same root as Gemara, the Talmud's commentary."}),
+  beshir: E("בְּשִׁיר", "b'shir", "with song", {term: "שִׁיר", parts: [["בְּ", "with"], ["שִׁיר", "song"]]}),
+  mizmor: E("מִזְמוֹר", "mizmor", "psalm", {root: ["ז-מ-ר", "sing"], note: "Many Psalms open with מִזְמוֹר. זַמָּר (zamar) is \"singer\"."}),
+  chanukat: E("חֲנֻכַּת", "chanukat", "the dedication of", {term: "חֲנֻכָּה", root: ["ח-נ-ך", "dedicate"], note: "The holiday's own name, in its \"of\" form."}),
+  hamizbeach: E("הַמִּזְבֵּחַ", "hamizbei'ach", "the altar", {term: "מִזְבֵּחַ", parts: [["הַ", "the"], ["מִזְבֵּחַ", "altar"]], root: ["ז-ב-ח", "sacrifice"]}),
+
+  // ---- Shabbat candles, children ----
+  shabbat: E("שַׁבָּת", "Shabbat", "Shabbat", {root: ["שׁ-ב-ת", "stop, rest"], note: "From the verb \"to stop\": the day work stops. Modern שְׁבִיתָה (sh'vitah) is a strike."}),
+  yesimcha: E("יְשִׂמְךָ", "y'simcha", "may He make you", {parts: [["יְשִׂמְ", "may He make"], ["־ךָ", "you (boy)"]], root: ["שׂ-י-ם", "put, make"]}),
+  elohim: E("אֱלֹהִים", "Elohim", "God"),
+  kefrayim: E("כְּאֶפְרַיִם", "k'Efrayim", "like Ephraim", {parts: [["כְּ", "like"], ["אֶפְרַיִם", "Ephraim"]], note: "Joseph's sons, blessed by their grandfather Jacob: brothers who never fought (Genesis 48:20)."}),
+  vechimnasheh: E("וְכִמְנַשֶּׁה", "v'chiM'nasheh", "and Menashe", {parts: [["וְ", "and"], ["כִ", "like"], ["מְנַשֶּׁה", "Menashe"]]}),
+  yesimech: E("יְשִׂמֵךְ", "y'simeich", "may He make you", {parts: [["יְשִׂמֵ", "may He make"], ["־ךְ", "you (girl)"]], root: ["שׂ-י-ם", "put, make"], note: "Same word as for a son, with the ending for a girl."}),
+  kesarah: E("כְּשָׂרָה", "k'Sarah", "like Sarah", {parts: [["כְּ", "like"], ["שָׂרָה", "Sarah"]], note: "The four mothers of the Jewish people. שָׂרָה also means \"princess\"."}),
+  rivkah: E("רִבְקָה", "Rivkah", "Rebecca"),
+  rachel: E("רָחֵל", "Rachel", "Rachel", {note: "Also an old word for \"ewe\"."}),
+  veleah: E("וְלֵאָה", "v'Leah", "and Leah", {parts: [["וְ", "and"], ["לֵאָה", "Leah"]]}),
+  yevarechecha: E("יְבָרֶכְךָ", "y'varech'cha", "may He bless you", {parts: [["יְבָרֶכְ", "may He bless"], ["־ךָ", "you"]], root: ["ב-ר-ך", "bless"], note: "The priestly blessing (Numbers 6:24–26), the oldest blessing text found outside the Bible, on silver amulets from about 600 BCE."}),
+  veyishmerecha: E("וְיִשְׁמְרֶךָ", "v'yishm'recha", "and keep you", {parts: [["וְ", "and"], ["יִשְׁמְרֶ", "may He guard"], ["־ךָ", "you"]], root: ["שׁ-מ-ר", "guard, keep"], note: "Same root as שׁוֹמֵר (shomer), a guard, and \"keeping\" Shabbat."}),
+  yaer: E("יָאֵר", "ya'eir", "may He shine", {root: ["א-ו-ר", "light"], note: "Same root as אוֹר (or), light."}),
+  panav: E("פָּנָיו", "panav", "His face", {term: "פָּנִים", parts: [["פָּנָ", "face"], ["־יו", "His"]]}),
+  elecha: E("אֵלֶיךָ", "eilecha", "toward you", {parts: [["אֵלֶי", "toward"], ["־ךָ", "you"]]}),
+  vichuneka: E("וִיחֻנֶּךָּ", "vichuneka", "and be gracious to you", {parts: [["וִ", "and"], ["יחֻנֶּ", "may He favor"], ["־ךָּ", "you"]], root: ["ח-נ-ן", "grace"], note: "Same root as the name Hannah (Chana), \"grace\"."}),
+  yisa: E("יִשָּׂא", "yisa", "may He lift", {root: ["נ-שׂ-א", "lift, carry"], short_gloss: {disambiguator: "lift up, turn"}}),
+  veyasem: E("וְיָשֵׂם", "v'yaseim", "and give", {parts: [["וְ", "and"], ["יָשֵׂם", "may He place"]], root: ["שׂ-י-ם", "put, make"]}),
+  lekha: E("לְךָ", "l'cha", "you", {parts: [["לְ", "to"], ["־ךָ", "you"]], short_gloss: {disambiguator: "to you, for you"}}),
+  shalom: E("שָׁלוֹם", "shalom", "peace", {root: ["שׁ-ל-ם", "whole, complete"], note: "Also hello and goodbye. The root means \"whole\": peace as nothing missing."}),
+
+  // ---- Kiddush ----
+  yom: E("יוֹם", "yom", "day", {note: "Plural יָמִים (yamim). Yom Kippur is the Day of Atonement."}),
+  hashishi: E("הַשִּׁשִּׁי", "hashishi", "the sixth", {parts: [["הַ", "the"], ["שִׁשִּׁי", "sixth"]], note: "Friday is still יוֹם שִׁשִּׁי in Hebrew: days of the week are numbered."}),
+  vaychulu: E("וַיְכֻלּוּ", "vay'chulu", "were finished", {root: ["כ-ל-ה", "finish"], short_gloss: {disambiguator: "were completed"}}),
+  hashamayim: E("הַשָּׁמַיִם", "hashamayim", "the heavens", {parts: [["הַ", "the"], ["שָּׁמַיִם", "sky"]], note: "Still the everyday word for \"sky\"."}),
+  vehaaretz: E("וְהָאָרֶץ", "v'ha'aretz", "and the earth", {parts: [["וְ", "and"], ["הָ", "the"], ["אָרֶץ", "land, earth"]], note: "Eretz Yisrael is the Land of Israel."}),
+  vekol: E("וְכָל", "v'chol", "and all", {parts: [["וְ", "and"], ["כָל", "all"]]}),
+  tzevaam: E("צְבָאָם", "tz'va'am", "they hold", {term: "צָבָא", parts: [["צְבָא", "host, army"], ["־ָם", "their"]], short_gloss: {disambiguator: "their hosts: stars, creatures"}, note: "צָבָא (tzava) is the modern word for army, as in Tzahal."}),
+  vaychal: E("וַיְכַל", "vay'chal", "finished", {root: ["כ-ל-ה", "finish"]}),
+  bayom: E("בַּיּוֹם", "bayom", "on the day", {parts: [["בַּ", "on the"], ["יּוֹם", "day"]]}),
+  hashevii: E("הַשְּׁבִיעִי", "hash'vi'i", "the seventh", {parts: [["הַ", "the"], ["שְּׁבִיעִי", "seventh"]], root: ["שׁ-ב-ע", "seven"]}),
+  melachto: E("מְלַאכְתּוֹ", "m'lachto", "His work", {term: "מְלָאכָה", parts: [["מְלַאכְתּ", "work"], ["־וֹ", "His"]], note: "מְלָאכָה is the kind of creative work not done on Shabbat."}),
+  asah: E("עָשָׂה", "asah", "He had done", {root: ["ע-שׂ-ה", "do, make"]}),
+  vayishbot: E("וַיִּשְׁבֹּת", "vayishbot", "and He rested", {root: ["שׁ-ב-ת", "stop, rest"], note: "The verb Shabbat is named after."}),
+  mikol: E("מִכָּל", "mikol", "from all", {parts: [["מִ", "from"], ["כָּל", "all"]]}),
+  vayvarech: E("וַיְבָרֶךְ", "vay'vareich", "blessed", {root: ["ב-ר-ך", "bless"], short_gloss: {disambiguator: "and He blessed"}}),
+  et: E("אֶת", "et", "(the)", {note: "Marks the object of the verb; it has no English word of its own."}),
+  vaykadesh: E("וַיְקַדֵּשׁ", "vay'kadeish", "and made holy", {root: ["ק-ד-ש", "holy"], note: "Kiddush comes from this word: making the day holy."}),
+  oto: E("אֹתוֹ", "oto", "it", {parts: [["אֹת", "(object)"], ["־וֹ", "him, it"]]}),
+  ki: E("כִּי", "ki", "because", {short_gloss: {disambiguator: "because, for, that"}}),
+  bo: E("בוֹ", "vo", "on it", {parts: [["בּ", "on, in"], ["־וֹ", "it"]], note: "Said vo, not bo: after a vowel the ב softens."}),
+  shavat: E("שָׁבַת", "shavat", "He rested", {root: ["שׁ-ב-ת", "stop, rest"]}),
+  bara: E("בָּרָא", "bara", "created", {root: ["ב-ר-א", "create"], note: "Used in the Bible only for God creating."}),
+  laasot: E("לַעֲשׂוֹת", "la'asot", "to do", {root: ["ע-שׂ-ה", "do, make"]}),
+  savri: E("סַבְרִי", "savri", "attention", {short_gloss: {disambiguator: "with your attention"}, note: "Aramaic. The one making Kiddush asks the table to listen; they answer \"l'chayim!\""}),
+  maranan: E("מָרָנָן", "maranan", "my masters", {note: "Aramaic, a polite \"ladies and gentlemen\"."}),
+  verabanan: E("וְרַבָּנָן", "v'rabanan", "and rabbis", {parts: [["וְ", "and"], ["רַבָּנָן", "rabbis"]]}),
+  verabotai: E("וְרַבּוֹתַי", "v'rabotai", "and teachers", {parts: [["וְ", "and"], ["רַבּוֹתַ", "teachers"], ["־י", "my"]], note: "Today רַבּוֹתַי is also how a speaker says \"ladies and gentlemen\"."}),
+  hagafen: E("הַגָּפֶן", "hagafen", "the vine", {parts: [["הַ", "the"], ["גָּפֶן", "vine"]], note: "Said over wine and grape juice, not grapes."}),
+  veratzah: E("וְרָצָה", "v'ratzah", "and delighted", {parts: [["וְ", "and"], ["רָצָה", "wanted, was pleased"]], root: ["ר-צ-ה", "want"], note: "Modern רוֹצֶה (rotzeh) is \"want\"."}),
+  vanu: E("בָנוּ", "vanu", "in us", {parts: [["בָ", "in"], ["־נוּ", "us"]]}),
+  veshabbat: E("וְשַׁבַּת", "v'Shabbat", "and the Shabbat of", {parts: [["וְ", "and"], ["שַׁבַּת", "Shabbat of"]]}),
+  kodsho: E("קָדְשׁוֹ", "kodsho", "His holy", {term: "קֹדֶשׁ", parts: [["קָדְשׁ", "holiness"], ["־וֹ", "His"]], root: ["ק-ד-ש", "holy"]}),
+  beahavah: E("בְּאַהֲבָה", "b'ahavah", "with love", {parts: [["בְּ", "with"], ["אַהֲבָה", "love"]], root: ["א-ה-ב", "love"]}),
+  uvratzon: E("וּבְרָצוֹן", "uv'ratzon", "and goodwill", {parts: [["וּ", "and"], ["בְ", "with"], ["רָצוֹן", "will, favor"]], root: ["ר-צ-ה", "want"]}),
+  hinchilanu: E("הִנְחִילָנוּ", "hinchilanu", "gave us as a heritage", {parts: [["הִנְחִילָ", "handed down"], ["־נוּ", "us"]], root: ["נ-ח-ל", "inherit"], note: "נַחֲלָה (nachalah) is an inheritance, a family's land."}),
+  zikaron: E("זִכָּרוֹן", "zikaron", "a reminder", {root: ["ז-כ-ר", "remember"], note: "Yom HaZikaron is Israel's Memorial Day."}),
+  lemaaseh: E("לְמַעֲשֵׂה", "l'ma'aseih", "of the work of", {parts: [["לְ", "of"], ["מַעֲשֵׂה", "the work of"]], root: ["ע-שׂ-ה", "do, make"]}),
+  vereshit: E("בְרֵאשִׁית", "v'reishit", "creation", {parts: [["בְ", "in"], ["רֵאשִׁית", "beginning"]], short_gloss: {disambiguator: "literally \"in the beginning\""}, note: "The first word of the Torah, and the Hebrew name of Genesis."}),
+  hu: E("הוּא", "hu", "it", {short_gloss: {disambiguator: "he, it"}}),
+  techilah: E("תְּחִלָּה", "t'chilah", "first", {root: ["ח-ל-ל", "begin"], short_gloss: {disambiguator: "the start, the first"}}),
+  lemikraei: E("לְמִקְרָאֵי", "l'mikra'ei", "of the holy days", {parts: [["לְ", "of"], ["מִקְרָאֵי", "callings of"]], root: ["ק-ר-א", "call, read"], short_gloss: {disambiguator: "gatherings that are called"}, note: "Same root as מִקְרָא (mikra), the Bible as \"what is read\"."}),
+  zecher: E("זֵכֶר", "zeicher", "a reminder", {root: ["ז-כ-ר", "remember"]}),
+  litziat: E("לִיצִיאַת", "litzi'at", "of leaving", {parts: [["לִ", "of"], ["יצִיאַת", "the going out of"]], root: ["י-צ-א", "go out"], note: "Modern יְצִיאָה (yetziah) is the \"exit\" sign."}),
+  mitzrayim: E("מִצְרָיִם", "Mitzrayim", "Egypt", {note: "Read as מֵצַר (meitzar), a narrow place, in many sermons."}),
+  vacharta: E("בָחַרְתָּ", "vacharta", "You chose", {root: ["ב-ח-ר", "choose"], note: "Modern בְּחִירוֹת (b'chirot) are elections."}),
+  veotanu: E("וְאוֹתָנוּ", "v'otanu", "and us", {parts: [["וְ", "and"], ["אוֹתָ", "(object)"], ["־נוּ", "us"]]}),
+  kidashta: E("קִדַּשְׁתָּ", "kidashta", "You made holy", {root: ["ק-ד-ש", "holy"]}),
+  haamim: E("הָעַמִּים", "ha'amim", "the peoples", {term: "עַם", parts: [["הָ", "the"], ["עַמִּים", "peoples"]], note: "עַם יִשְׂרָאֵל (am Yisrael) is the people of Israel."}),
+  kodshecha: E("קָדְשְׁךָ", "kodsh'cha", "Your holy", {parts: [["קָדְשְׁ", "holiness"], ["־ךָ", "Your"]], root: ["ק-ד-ש", "holy"]}),
+  hinchaltanu: E("הִנְחַלְתָּנוּ", "hinchaltanu", "You gave us as a heritage", {parts: [["הִנְחַלְתָּ", "You handed down"], ["־נוּ", "us"]], root: ["נ-ח-ל", "inherit"]}),
+  mekadesh: E("מְקַדֵּשׁ", "m'kadeish", "who makes holy", {root: ["ק-ד-ש", "holy"]}),
+  hashabbat: E("הַשַּׁבָּת", "haShabbat", "Shabbat", {parts: [["הַ", "the"], ["שַּׁבָּת", "Shabbat"]]}),
+
+  // ---- Bread, hand washing ----
+  netilat: E("נְטִילַת", "n'tilat", "washing", {root: ["נ-ט-ל", "lift, take"], short_gloss: {disambiguator: "literally \"lifting\""}, note: "You lift your hands, or the cup: the washing is pouring, not scrubbing."}),
+  yadayim: E("יָדָיִם", "yadayim", "hands", {term: "יָדַיִם", note: "The -ayim ending means a pair: יָדַיִם, hands; עֵינַיִם, eyes. At the end of a sentence the vowel lengthens: יָדָיִם."}),
+  hamotzi: E("הַמּוֹצִיא", "hamotzi", "who brings out", {parts: [["הַ", "who, the one"], ["מּוֹצִיא", "brings out"]], root: ["י-צ-א", "go out"]}),
+  lechem: E("לֶחֶם", "lechem", "bread", {note: "Bethlehem is בֵּית לֶחֶם, \"house of bread\"."}),
+  min: E("מִן", "min", "from"),
+  haaretz: E("הָאָרֶץ", "ha'aretz", "the earth", {parts: [["הָ", "the"], ["אָרֶץ", "land, earth"]], note: "Also the name of Israel's oldest daily paper."}),
+
+  // ---- Havdalah ----
+  minei: E("מִינֵי", "minei", "kinds of", {term: "מִין", note: "מִין (min) is a kind or species."}),
+  vesamim: E("בְשָׂמִים", "v'samim", "spices", {term: "בֹּשֶׂם", note: "Modern בֹּשֶׂם (bosem) is perfume."}),
+  meorei: E("מְאוֹרֵי", "m'orei", "the lights of", {root: ["א-ו-ר", "light"]}),
+  haesh: E("הָאֵשׁ", "ha'eish", "the fire", {parts: [["הָ", "the"], ["אֵשׁ", "fire"]], note: "By tradition fire was first made at the end of the first Shabbat, so it's blessed as Shabbat ends."}),
+  hamavdil: E("הַמַּבְדִּיל", "hamavdil", "who separates", {root: ["ב-ד-ל", "separate"], note: "Havdalah, הַבְדָּלָה, means \"separation\"; הֶבְדֵּל (hevdel) is \"difference\"."}),
+  bein: E("בֵּין", "bein", "between", {note: "Hebrew says \"between X to Y\": bein kodesh l'chol."}),
+  lechol: E("לְחוֹל", "l'chol", "and ordinary", {parts: [["לְ", "to"], ["חוֹל", "everyday"]], note: "Chol hamoed are the ordinary middle days of a festival."}),
+  or: E("אוֹר", "or", "light", {root: ["א-ו-ר", "light"]}),
+  lechoshech: E("לְחֹשֶׁךְ", "l'choshech", "and darkness", {parts: [["לְ", "to"], ["חֹשֶׁךְ", "darkness"]]}),
+  yisrael: E("יִשְׂרָאֵל", "Yisrael", "Israel", {note: "Jacob's second name: \"struggles with God\" (Genesis 32). The people are named after him."}),
+  laamim: E("לָעַמִּים", "la'amim", "and the nations", {parts: [["לָ", "to the"], ["עַמִּים", "peoples"]]}),
+  leshes: E("לְשֵׁשֶׁת", "l'sheishet", "and the six", {parts: [["לְ", "to"], ["שֵׁשֶׁת", "six (of)"]]}),
+  hamaaseh: E("הַמַּעֲשֶׂה", "hama'aseh", "working", {parts: [["הַ", "the"], ["מַּעֲשֶׂה", "work, doing"]], root: ["ע-שׂ-ה", "do, make"]}),
+
+  // ---- Food ----
+  mezonot: E("מְזוֹנוֹת", "m'zonot", "foods", {root: ["ז-ו-ן", "feed"], short_gloss: {disambiguator: "kinds of nourishment"}, note: "For grain foods that aren't bread: cake, pasta, crackers, oatmeal."}),
+  haetz: E("הָעֵץ", "ha'eitz", "the tree", {parts: [["הָ", "the"], ["עֵץ", "tree, wood"]]}),
+  haadamah: E("הָאֲדָמָה", "ha'adamah", "the ground", {parts: [["הָ", "the"], ["אֲדָמָה", "soil"]], note: "Same family as אָדָם (Adam), the first person, made from the soil."}),
+  shehakol: E("שֶׁהַכֹּל", "shehakol", "by whom everything", {parts: [["שֶׁ", "that"], ["הַ", "the"], ["כֹּל", "all"]], note: "The catch-all blessing: meat, dairy, eggs, drinks, candy."}),
+  nihyah: E("נִהְיָה", "nih'yah", "came to be", {root: ["ה-י-ה", "be"]}),
+  bidvaro: E("בִּדְבָרוֹ", "bidvaro", "by His word", {parts: [["בִּ", "by"], ["דְבָר", "word"], ["־וֹ", "His"]], root: ["ד-ב-ר", "speak"]}),
+  nefashot: E("נְפָשׁוֹת", "n'fashot", "living things", {term: "נֶפֶשׁ", short_gloss: {disambiguator: "souls, beings"}}),
+  rabot: E("רַבּוֹת", "rabot", "many", {term: "רַב"}),
+  vechesronan: E("וְחֶסְרוֹנָן", "v'chesronan", "and what they need", {parts: [["וְ", "and"], ["חֶסְרוֹנָ", "lack"], ["־ן", "their"]], root: ["ח-ס-ר", "lack"], note: "Literally \"their lacks\": creatures, and the things they're missing."}),
+  kol: E("כָּל", "kol", "all", {note: "Before another word it's said kol; on its own, כֹּל (kol) too."}),
+  mah: E("מַה", "mah", "what", {note: "Same word as in Mah Nishtanah, \"what is different\"."}),
+  shebarata: E("שֶּׁבָּרָאתָ", "shebarata", "You created", {parts: [["שֶּׁ", "that"], ["בָּרָאתָ", "You created"]], root: ["ב-ר-א", "create"]}),
+  lehachayot: E("לְהַחֲיוֹת", "l'hachayot", "to keep alive", {root: ["ח-י-ה", "live"]}),
+  nefesh: E("נֶפֶשׁ", "nefesh", "the life of", {short_gloss: {disambiguator: "soul, living being"}}),
+  chai: E("חָי", "chai", "living", {root: ["ח-י-ה", "live"], note: "Its letters add up to 18, which is why gifts often come in 18s."}),
+  chaiK: E("חַי", "chai", "living", {root: ["ח-י-ה", "live"], note: "Its letters add up to 18, which is why gifts often come in 18s."}),
+  chei: E("חֵי", "chei", "the Life of", {root: ["ח-י-ה", "live"]}),
+  haolamim: E("הָעוֹלָמִים", "ha'olamim", "the worlds", {term: "עוֹלָם", parts: [["הָ", "the"], ["עוֹלָמִים", "worlds"]]}),
+  hazan: E("הַזָּן", "hazan", "who feeds", {parts: [["הַ", "the one who"], ["זָּן", "feeds"]], root: ["ז-ו-ן", "feed"]}),
+  kulo: E("כֻּלּוֹ", "kulo", "all of it", {parts: [["כֻּלּ", "all"], ["־וֹ", "of it"]]}),
+  betuvo: E("בְּטוּבוֹ", "b'tuvo", "in His goodness", {parts: [["בְּ", "in"], ["טוּב", "goodness"], ["־וֹ", "His"]], root: ["ט-ו-ב", "good"], note: "Same root as טוֹב (tov) in mazal tov."}),
+  bechen: E("בְּחֵן", "b'chein", "with grace", {parts: [["בְּ", "with"], ["חֵן", "grace, charm"]], root: ["ח-נ-ן", "grace"]}),
+  bechesed: E("בְּחֶסֶד", "b'chesed", "with kindness", {parts: [["בְּ", "with"], ["חֶסֶד", "kindness, loyalty"]], note: "חֶסֶד is generous, loyal love: more than kindness."}),
+  uvrachamim: E("וּבְרַחֲמִים", "uv'rachamim", "and compassion", {parts: [["וּ", "and"], ["בְ", "with"], ["רַחֲמִים", "compassion"]], root: ["ר-ח-ם", "womb, mercy"], note: "From רֶחֶם (rechem), womb: a mother's kind of love."}),
+  noten: E("נוֹתֵן", "notein", "gives", {root: ["נ-ת-ן", "give"]}),
+  lekhol: E("לְכָל", "l'chol", "to all", {parts: [["לְ", "to"], ["כָל", "all"]]}),
+  basar: E("בָּשָׂר", "basar", "flesh", {short_gloss: {disambiguator: "living creatures"}, note: "Also the everyday word for meat."}),
+  leolam: E("לְעוֹלָם", "l'olam", "forever", {parts: [["לְ", "to"], ["עוֹלָם", "eternity"]]}),
+  chasdo: E("חַסְדּוֹ", "chasdo", "His kindness", {parts: [["חַסְדּ", "kindness"], ["־וֹ", "His"]], note: "\"For His kindness is forever\" is a refrain of Psalm 136."}),
+  uvetuvo: E("וּבְטוּבוֹ", "uv'tuvo", "and through His goodness", {parts: [["וּ", "and"], ["בְ", "through"], ["טוּב", "goodness"], ["־וֹ", "His"]], root: ["ט-ו-ב", "good"]}),
+  tamid: E("תָּמִיד", "tamid", "always"),
+  lo: E("לֹא", "lo", "not", {note: "Also simply \"no\"."}),
+  chasar: E("חָסַר", "chasar", "lacked", {root: ["ח-ס-ר", "lack"]}),
+  lanu2: E("לָנוּ", "lanu", "us", {parts: [["לָ", "to, for"], ["־נוּ", "us"]], note: "לֹא חָסַר לָנוּ, \"it hasn't been lacking to us\": we have not gone without."}),
+  vealnot: E("וְאַל", "v'al", "and may not", {parts: [["וְ", "and"], ["אַל", "may not"]], note: "Not the same word as עַל (al), \"on\". אַל is \"don't\"."}),
+  yechsar: E("יֶחְסַר", "yechsar", "lack", {root: ["ח-ס-ר", "lack"]}),
+  mazon: E("מָזוֹן", "mazon", "food", {root: ["ז-ו-ן", "feed"], note: "Birkat Hamazon is \"the blessing for food\"."}),
+  vaed: E("וָעֶד", "va'ed", "and ever", {parts: [["וָ", "and"], ["עֶד", "ever"]]}),
+  baavur: E("בַּעֲבוּר", "ba'avur", "for the sake of"),
+  shemo: E("שְׁמוֹ", "sh'mo", "His name", {term: "שֵׁם", parts: [["שְׁמ", "name"], ["־וֹ", "His"]]}),
+  el: E("אֵל", "El", "God", {note: "A short, old name for God, inside names like Michael and Israel."}),
+  zan: E("זָן", "zan", "feeds", {root: ["ז-ו-ן", "feed"]}),
+  umefarnes: E("וּמְפַרְנֵס", "um'farneis", "and provides", {parts: [["וּ", "and"], ["מְפַרְנֵס", "provides for"]], note: "פַּרְנָסָה (parnasah) is a livelihood, making a living."}),
+  lakol: E("לַכֹּל", "lakol", "for all", {parts: [["לַ", "for the"], ["כֹּל", "all"]]}),
+  umetiv: E("וּמֵטִיב", "umeitiv", "and does good", {parts: [["וּ", "and"], ["מֵטִיב", "does good"]], root: ["ט-ו-ב", "good"]}),
+  umechin: E("וּמֵכִין", "umeichin", "and prepares", {parts: [["וּ", "and"], ["מֵכִין", "prepares"]], root: ["כ-ו-ן", "set up, prepare"]}),
+  beriyotav: E("בְּרִיּוֹתָיו", "b'riyotav", "His creatures", {term: "בְּרִיָּה", parts: [["בְּרִיּוֹת", "creatures"], ["־יו", "His"]], root: ["ב-ר-א", "create"]}),
+  hakol: E("הַכֹּל", "hakol", "everything", {parts: [["הַ", "the"], ["כֹּל", "all"]]}),
+
+  // ---- Waking, Shema ----
+  modeh: E("מוֹדֶה", "modeh", "thank", {root: ["י-ד-ה", "thank"], note: "A woman says מוֹדָה (modah). Same root as תּוֹדָה, \"thank you\"."}),
+  ani: E("אֲנִי", "ani", "I"),
+  lefanecha: E("לְפָנֶיךָ", "l'fanecha", "You", {parts: [["לְ", "to"], ["פָנֶי", "the face of"], ["־ךָ", "You"]], short_gloss: {disambiguator: "literally \"before You\""}}),
+  vekayam: E("וְקַיָּם", "v'kayam", "and lasting", {parts: [["וְ", "and"], ["קַיָּם", "enduring"]], root: ["ק-ו-ם", "stand, rise"]}),
+  shehechezarta: E("שֶׁהֶחֱזַרְתָּ", "shehechezarta", "for giving back", {parts: [["שֶׁ", "that"], ["הֶחֱזַרְתָּ", "You returned"]], root: ["ח-ז-ר", "return"], note: "Modern חוֹזֵר (chozer) is \"coming back\"."}),
+  bi: E("בִּי", "bi", "to me", {parts: [["בִּ", "in"], ["־י", "me"]]}),
+  nishmati: E("נִשְׁמָתִי", "nishmati", "my soul", {term: "נְשָׁמָה", parts: [["נִשְׁמָתִ", "soul"], ["־י", "my"]], root: ["נ-שׁ-ם", "breathe"], note: "From the root for breathing: the soul as breath."}),
+  bechemlah: E("בְּחֶמְלָה", "b'chemlah", "with compassion", {parts: [["בְּ", "with"], ["חֶמְלָה", "pity, mercy"]]}),
+  rabah: E("רַבָּה", "rabah", "great", {term: "רַב", short_gloss: {disambiguator: "great, abundant"}}),
+  emunatecha: E("אֱמוּנָתֶךָ", "emunatecha", "Your faithfulness", {term: "אֱמוּנָה", parts: [["אֱמוּנָתֶ", "faithfulness"], ["־ךָ", "Your"]], root: ["א-מ-ן", "trust, firm"], note: "Same root as amen: \"it's firm, it's so\"."}),
+  shema: E("שְׁמַע", "Sh'ma", "hear", {root: ["שׁ-מ-ע", "hear"], short_gloss: {disambiguator: "listen, understand"}}),
+  echad: E("אֶחָד", "echad", "one"),
+  shem: E("שֵׁם", "sheim", "the name of"),
+  kevod: E("כְּבוֹד", "k'vod", "the glory of", {term: "כָּבוֹד", root: ["כ-ב-ד", "heavy, honor"], note: "Modern כָּבוֹד (kavod) is \"respect\"."}),
+  malchuto: E("מַלְכוּתוֹ", "malchuto", "His kingdom", {parts: [["מַלְכוּת", "kingdom"], ["־וֹ", "His"]], root: ["מ-ל-ך", "reign"]}),
+
+  // ---- Travel ----
+  yehi: E("יְהִי", "y'hi", "may it be", {root: ["ה-י-ה", "be"]}),
+  ratzon: E("רָצוֹן", "ratzon", "the will", {root: ["ר-צ-ה", "want"]}),
+  milfanecha: E("מִלְּפָנֶיךָ", "mil'fanecha", "Your", {parts: [["מִ", "from"], ["לְּפָנֶי", "before"], ["־ךָ", "You"]], short_gloss: {disambiguator: "literally \"from before You\""}}),
+  veelohei: E("וֵאלֹהֵי", "veilohei", "and God of", {parts: [["וֵ", "and"], ["אלֹהֵי", "God of"]]}),
+  avoteinu: E("אֲבוֹתֵינוּ", "avoteinu", "our ancestors", {term: "אָב", parts: [["אֲבוֹת", "fathers"], ["־ינוּ", "our"]]}),
+  shetolichenu: E("שֶׁתּוֹלִיכֵנוּ", "shetolicheinu", "that You lead us", {parts: [["שֶׁ", "that"], ["תּוֹלִיכֵ", "You lead"], ["־נוּ", "us"]], root: ["ה-ל-ך", "walk, go"]}),
+  leshalom: E("לְשָׁלוֹם", "l'shalom", "in peace", {parts: [["לְ", "to, toward"], ["שָׁלוֹם", "peace"]]}),
+  vetatzidenu: E("וְתַצְעִידֵנוּ", "v'tatz'ideinu", "guide our steps", {parts: [["וְ", "and"], ["תַצְעִידֵ", "You make step"], ["־נוּ", "us"]], root: ["צ-ע-ד", "step"], note: "צַעַד (tza'ad) is a step; a march is צְעָדָה."}),
+  vetadrichenu: E("וְתַדְרִיכֵנוּ", "v'tadricheinu", "direct us", {parts: [["וְ", "and"], ["תַדְרִיכֵ", "You set on the road"], ["־נוּ", "us"]], root: ["ד-ר-ך", "road, way"], note: "Same root as דֶּרֶךְ (derech), road. Some siddurim leave this phrase out."}),
+  vetagienu: E("וְתַגִּיעֵנוּ", "v'tagi'einu", "bring us", {parts: [["וְ", "and"], ["תַגִּיעֵ", "You make reach"], ["־נוּ", "us"]], root: ["נ-ג-ע", "touch, reach"]}),
+  limchoz: E("לִמְחוֹז", "limchoz", "to where", {parts: [["לִ", "to"], ["מְחוֹז", "region, haven"]], note: "Modern מָחוֹז (machoz) is a district. The phrase comes from Psalm 107:30."}),
+  cheftzenu: E("חֶפְצֵנוּ", "cheftzeinu", "we want to go", {term: "חֵפֶץ", parts: [["חֶפְצֵ", "desire"], ["־נוּ", "our"]], short_gloss: {disambiguator: "our desire"}, note: "Modern חֵפֶץ (cheifetz) is \"an object, a thing\"."}),
+  lechayim: E("לְחַיִּים", "l'chayim", "for life", {parts: [["לְ", "to, for"], ["חַיִּים", "life"]], root: ["ח-י-ה", "live"], note: "The same word as the toast."}),
+  ulesimcha: E("וּלְשִׂמְחָה", "ul'simchah", "and joy", {parts: [["וּ", "and"], ["לְ", "for"], ["שִׂמְחָה", "joy"]], root: ["שׂ-מ-ח", "rejoice"], note: "A simcha is also a happy occasion, like a wedding."}),
+  uleshalom: E("וּלְשָׁלוֹם", "ul'shalom", "and peace", {parts: [["וּ", "and"], ["לְ", "for"], ["שָׁלוֹם", "peace"]]}),
+  vetachzirenu: E("וְתַחְזִירֵנוּ", "v'tachzireinu", "bring us home", {parts: [["וְ", "and"], ["תַחְזִירֵ", "You return"], ["־נוּ", "us"]], root: ["ח-ז-ר", "return"], note: "Said only when you plan to come back the same day."}),
+  vetatzilenu: E("וְתַצִּילֵנוּ", "v'tatzileinu", "save us", {parts: [["וְ", "and"], ["תַצִּילֵ", "You rescue"], ["־נוּ", "us"]], root: ["נ-צ-ל", "rescue"], note: "Modern הַצִּילוּ! (hatzilu) is \"help!\"; a lifeguard is a מַצִּיל."}),
+  mikaf: E("מִכַּף", "mikaf", "from the hand of", {parts: [["מִ", "from"], ["כַּף", "palm"]], note: "כַּף is the palm; today also a spoon."}),
+  oyev: E("אוֹיֵב", "oyeiv", "enemy"),
+  veorev: E("וְאוֹרֵב", "v'oreiv", "and ambush", {parts: [["וְ", "and"], ["אוֹרֵב", "one lying in wait"]]}),
+  velistim: E("וְלִסְטִים", "v'listim", "and bandits", {parts: [["וְ", "and"], ["לִסְטִים", "robbers"]], note: "Borrowed from Greek lēstēs, \"robber\"."}),
+  vechayot: E("וְחַיּוֹת", "v'chayot", "and animals", {parts: [["וְ", "and"], ["חַיּוֹת", "wild animals"]], root: ["ח-י-ה", "live"], note: "חַיָּה (chayah) is a wild animal: \"a living thing\"."}),
+  raot: E("רָעוֹת", "ra'ot", "wild", {term: "רַע", short_gloss: {disambiguator: "bad, dangerous"}}),
+  baderech: E("בַּדֶּרֶךְ", "baderech", "on the way", {parts: [["בַּ", "on the"], ["דֶּרֶךְ", "road, way"]], root: ["ד-ר-ך", "road, way"], note: "Tefilat HaDerech: \"the prayer for the road\"."}),
+  umikol: E("וּמִכָּל", "umikol", "and from all", {parts: [["וּ", "and"], ["מִ", "from"], ["כָּל", "all"]]}),
+  puraniyot: E("פֻּרְעָנֻיּוֹת", "pur'aniyot", "disasters", {short_gloss: {disambiguator: "calamities, troubles"}}),
+  hamitragshot: E("הַמִּתְרַגְּשׁוֹת", "hamitrag'shot", "that stir", {parts: [["הַ", "that"], ["מִּתְרַגְּשׁוֹת", "stir, rage"]], root: ["ר-ג-שׁ", "stir"], note: "Modern מִתְרַגֵּשׁ (mitrageish) means \"excited\"."}),
+  lavo: E("לָבוֹא", "lavo", "to come", {root: ["ב-ו-א", "come"]}),
+  laolam: E("לָעוֹלָם", "la'olam", "to the world", {parts: [["לָ", "to the"], ["עוֹלָם", "world"]]}),
+  vetishlach: E("וְתִשְׁלַח", "v'tishlach", "and send", {parts: [["וְ", "and"], ["תִשְׁלַח", "You send"]], root: ["שׁ-ל-ח", "send"]}),
+  beracha: E("בְּרָכָה", "b'rachah", "blessing", {root: ["ב-ר-ך", "bless"]}),
+  bechol: E("בְּכָל", "b'chol", "on all", {parts: [["בְּ", "in, on"], ["כָל", "all"]]}),
+  maaseh: E("מַעֲשֵׂה", "ma'aseih", "the work of", {root: ["ע-שׂ-ה", "do, make"]}),
+  yadeinu: E("יָדֵינוּ", "yadeinu", "our hands", {term: "יָד", parts: [["יָדֵי", "hands"], ["־נוּ", "our"]]}),
+  vetitenenu: E("וְתִתְּנֵנוּ", "v'tit'neinu", "and let us find", {parts: [["וְ", "and"], ["תִתְּנֵ", "You give"], ["־נוּ", "us"]], root: ["נ-ת-ן", "give"], short_gloss: {disambiguator: "literally \"give us\""}}),
+  lechen: E("לְחֵן", "l'chein", "grace", {parts: [["לְ", "to, for"], ["חֵן", "grace, charm"]], root: ["ח-נ-ן", "grace"]}),
+  ulechesed: E("וּלְחֶסֶד", "ul'chesed", "kindness", {parts: [["וּ", "and"], ["לְ", "for"], ["חֶסֶד", "kindness"]]}),
+  ulerachamim: E("וּלְרַחֲמִים", "ul'rachamim", "and compassion", {parts: [["וּ", "and"], ["לְ", "for"], ["רַחֲמִים", "compassion"]], root: ["ר-ח-ם", "womb, mercy"]}),
+  beeinecha: E("בְּעֵינֶיךָ", "b'einecha", "in Your eyes", {term: "עַיִן", parts: [["בְּ", "in"], ["עֵינֶי", "eyes"], ["־ךָ", "Your"]]}),
+  uveeinei: E("וּבְעֵינֵי", "uv'einei", "and in the eyes of", {term: "עַיִן", parts: [["וּ", "and"], ["בְ", "in"], ["עֵינֵי", "eyes of"]]}),
+  chol: E("כָל", "chol", "all", {note: "The same כָּל, said chol after a vowel."}),
+  roeinu: E("רוֹאֵינוּ", "ro'einu", "who see us", {parts: [["רוֹאֵי", "those who see"], ["־נוּ", "us"]], root: ["ר-א-ה", "see"]}),
+  vetishma: E("וְתִשְׁמַע", "v'tishma", "and hear", {parts: [["וְ", "and"], ["תִשְׁמַע", "You hear"]], root: ["שׁ-מ-ע", "hear"]}),
+  kolv: E("קוֹל", "kol", "the voice of", {note: "Not the same word as כָּל (kol), \"all\". קוֹל is a voice or sound."}),
+  tachanuneinu: E("תַּחֲנוּנֵינוּ", "tachanuneinu", "our pleas", {parts: [["תַּחֲנוּנֵי", "pleas"], ["־נוּ", "our"]], root: ["ח-נ-ן", "grace"], note: "Tachanun is the name of a weekday prayer of pleading."}),
+  shomea: E("שׁוֹמֵעַ", "shomei'a", "who hears", {root: ["שׁ-מ-ע", "hear"]}),
+  tefilah: E("תְּפִלָּה", "t'filah", "prayer", {root: ["פ-ל-ל", "pray"]}),
+  vetachanun: E("וְתַחֲנוּן", "v'tachanun", "and pleading", {parts: [["וְ", "and"], ["תַחֲנוּן", "plea"]], root: ["ח-נ-ן", "grace"]}),
+  atahp: E("אָתָּה", "atah", "are You", {note: "The same אַתָּה, \"you\", with a longer vowel because it ends the sentence."}),
+
+  // ---- Life moments ----
+  likboa: E("לִקְבּוֹעַ", "likbo'a", "to put up", {root: ["ק-ב-ע", "fix, set"], short_gloss: {disambiguator: "to fix in place"}, note: "Modern קָבוּעַ (kavua) is \"permanent, fixed\"."}),
+  mezuzah: E("מְזוּזָה", "m'zuzah", "mezuzah", {short_gloss: {disambiguator: "literally \"doorpost\""}, note: "The scroll is named after the doorpost it's fixed to (Deuteronomy 6:9)."}),
+  zocher: E("זוֹכֵר", "zocheir", "who remembers", {root: ["ז-כ-ר", "remember"]}),
+  habrit: E("הַבְּרִית", "hab'rit", "the covenant", {parts: [["הַ", "the"], ["בְּרִית", "covenant"]], note: "The rainbow was the sign of God's promise to Noah never to flood the world again (Genesis 9). A bris is a בְּרִית too."}),
+  veneeman: E("וְנֶאֱמָן", "v'ne'eman", "and is faithful", {parts: [["וְ", "and"], ["נֶאֱמָן", "faithful, loyal"]], root: ["א-מ-ן", "trust, firm"]}),
+  bivrito: E("בִּבְרִיתוֹ", "bivrito", "to His covenant", {parts: [["בִּ", "in"], ["בְרִית", "covenant"], ["־וֹ", "His"]]}),
+  bemaamaro: E("בְּמַאֲמָרוֹ", "b'ma'amaro", "His word", {parts: [["בְּ", "in"], ["מַאֲמָר", "saying, word"], ["־וֹ", "His"]], root: ["א-מ-ר", "say"], note: "Modern מַאֲמָר (ma'amar) is an article in a paper."}),
+  shekocho: E("שֶׁכֹּחוֹ", "shekocho", "whose strength", {parts: [["שֶׁ", "that"], ["כֹּח", "strength"], ["־וֹ", "His"]]}),
+  ugvurato: E("וּגְבוּרָתוֹ", "ug'vurato", "and power", {parts: [["וּ", "and"], ["גְבוּרָת", "might"], ["־וֹ", "His"]], root: ["ג-ב-ר", "strong"], note: "Same root as גִּבּוֹר (gibor), a hero."}),
+  malei: E("מָלֵא", "malei", "fill", {root: ["מ-ל-א", "full"], short_gloss: {disambiguator: "fills, is full of"}}),
+  olam: E("עוֹלָם", "olam", "the world"),
+  oseh: E("עוֹשֶׂה", "oseh", "who does", {root: ["ע-שׂ-ה", "do, make"]}),
+  hatov: E("הַטּוֹב", "hatov", "who is good", {parts: [["הַ", "the"], ["טּוֹב", "good"]], root: ["ט-ו-ב", "good"]}),
+  vehametiv: E("וְהַמֵּטִיב", "v'hameitiv", "and does good", {parts: [["וְ", "and"], ["הַ", "the one who"], ["מֵּטִיב", "does good"]], root: ["ט-ו-ב", "good"]}),
+  dayan: E("דַּיַּן", "dayan", "the Judge of", {root: ["ד-י-ן", "judge"], note: "A דַּיָּן is a judge in a Jewish court; the word is in the name Daniel."}),
+  haemet: E("הָאֱמֶת", "ha'emet", "truth", {parts: [["הָ", "the"], ["אֱמֶת", "truth"]], root: ["א-מ-ן", "trust, firm"]}),
+};
+
+// Blessings. Each line is [word ids, English]; {h: "..."} is a small heading inside a blessing.
+const OPEN = ["barukh", "atah", "adonai"], KING = ["eloheinu", "melekh", "haolam"];
+const BA = [[OPEN, "Blessed are You, Lord"], [KING, "our God, King of the universe,"]];
+const B = {
+  // ---------- Hanukkah ----------
+  "h-candles": {name: "Hanukkah candles", he: "לְהַדְלִיק נֵר חֲנֻכָּה", tr: "L'hadlik ner Chanukah", tags: "menorah chanukah light candle lighting",
+    when: "Every night of Hanukkah, just before lighting.", why: "Lighting is itself a commandment, and this blessing names it. The lights recall the Temple menorah, relit when the Maccabees rededicated the Temple in 164 BCE.", lines: [
+    ...BA, [["asher", "kidshanu", "bemitzvotav"], "who made us holy with His commandments"],
+    [["vetzivanu", "lehadlik", "ner", "shel", "hanukkah"], "and commanded us to light the Hanukkah light."]]},
+  "h-miracles": {name: "For the miracles", he: "שֶׁעָשָׂה נִסִּים", tr: "She'asah nisim", tags: "hanukkah chanukah menorah",
+    when: "Every night of Hanukkah, right after the candle blessing.", why: "Thanks for the miracles of the Hanukkah story: a small band of Jews beating an empire and, by tradition, one day's oil burning for eight.", lines: [
+    ...BA, [["sheasah", "nisim", "laavoteinu"], "who did miracles for our ancestors"],
+    [["bayamim", "hahem", "bazman", "hazeh"], "in those days, at this time of year."]]},
+  "shehecheyanu": {name: "Shehecheyanu", he: "שֶׁהֶחֱיָנוּ", tr: "Shehecheyanu", tags: "first time new firsts milestone holiday new clothes new fruit season birthday new home",
+    when: "For firsts: a holiday's first night, the season's first fruit, new clothes, a milestone.", why: "Gratitude for being alive to reach this moment.", lines: [
+    ...BA, [["shehecheyanu", "vekiymanu"], "who has kept us alive and sustained us"],
+    [["vehigianu", "lazman", "hazeh"], "and brought us to this time."]]},
+  "h-hanerot": {name: "Hanerot Halalu", he: "הַנֵּרוֹת הַלָּלוּ", tr: "Haneirot halalu", tags: "hanukkah chanukah menorah",
+    when: "Said after the first candle is lit, while lighting the rest.", why: "Says why we light: the candles are holy, only for looking at and showing off the miracle, never for reading by or any other use.", lines: [
+    [["haneirot", "halalu", "anu", "madlikin"], "We light these lights"],
+    [["al", "hanisim", "veal", "haniflaot"], "for the miracles and the wonders,"],
+    [["veal", "hateshuot", "veal", "hamilchamot"], "for the rescues and the battles"],
+    [["sheasita", "laavoteinu", "bayamim", "hahem", "bazman", "hazeh"], "that You did for our ancestors in those days, at this time,"],
+    [["al", "yedei", "kohanecha", "hakedoshim"], "through Your holy priests."],
+    [["vekhol", "shemonat", "yemei", "hanukkah"], "Throughout the eight days of Hanukkah"],
+    [["haneirot", "halalu", "kodesh", "hem"], "these lights are holy,"],
+    [["veein", "lanu", "reshut", "lehishtamesh", "bahem"], "and we may not use them for anything,"],
+    [["ela", "lirotam", "bilvad"], "only look at them,"],
+    [["kedei", "lehodot", "ulehallel", "leshimcha", "hagadol"], "so that we thank and praise Your great name"],
+    [["al", "nisecha", "veal", "nifleotecha", "veal", "yeshuatecha"], "for Your miracles, Your wonders and Your saving."]]},
+  "h-maoz": {name: "Ma'oz Tzur", he: "מָעוֹז צוּר", tr: "Ma'oz Tzur", tags: "rock of ages song hanukkah chanukah",
+    when: "Sung after all the candles are lit.", why: "A song from around the 13th century whose six verses tell of rescues from Egypt, Babylon, Persia and the Greeks. Verse 1 prays for the Temple to be restored.",
+    more: "Most families sing only this first verse. The song has five more; they'll come in a later version.", lines: [
+    [["maoz", "tzur", "yeshuati"], "Mighty rock of my salvation,"],
+    [["lecha", "naeh", "leshabeach"], "to You it is fitting to give praise."],
+    [["tikon", "beit", "tefilati"], "Restore my house of prayer,"],
+    [["vesham", "todah", "nezabeach"], "and there we will bring a thank-offering."],
+    [["leet", "tachin", "matbeach"], "When You have prepared the slaughter"],
+    [["mitzar", "hamenabeach"], "of the barking foe,"],
+    [["az", "egmor", "beshir", "mizmor"], "then I will complete, with song and psalm,"],
+    [["chanukat", "hamizbeach"], "the dedication of the altar."]]},
+
+  // ---------- Shabbat ----------
+  "s-candles": {name: "Shabbat candles", he: "נֵר שֶׁל שַׁבָּת", tr: "Ner shel Shabbat", tags: "candle lighting friday night shabbos sabbath",
+    when: "Friday, about 18 minutes before sunset. Light first, cover your eyes, then say the blessing.", why: "Usually blessings come before the act, but saying this one would start Shabbat, after which lighting isn't allowed. So you light, cover your eyes, bless, then look: the light is \"new\" to you.", lines: [
+    ...BA, [["asher", "kidshanu", "bemitzvotav"], "who made us holy with His commandments"],
+    [["vetzivanu", "lehadlik", "ner", "shel", "shabbat"], "and commanded us to light the Shabbat light."]]},
+  "children": {name: "Blessing the children", he: "בִּרְכַּת הַבָּנִים", tr: "Birkat habanim", tags: "kids son daughter baby child priestly blessing friday night shabbos",
+    when: "Friday night, before Kiddush. Hands on the child's head.", why: "Parents bless each child, then everyone gets the blessing the priests gave the people in the Temple. Babies get it too, often while being held.", lines: [
+    {h: "For a son"},
+    [["yesimcha", "elohim", "kefrayim", "vechimnasheh"], "May God make you like Ephraim and Menashe."],
+    {h: "For a daughter"},
+    [["yesimech", "elohim", "kesarah", "rivkah", "rachel", "veleah"], "May God make you like Sarah, Rebecca, Rachel and Leah."],
+    {h: "Then, for every child"},
+    [["yevarechecha", "adonai", "veyishmerecha"], "May the Lord bless you and keep you."],
+    [["yaer", "adonai", "panav", "elecha", "vichuneka"], "May the Lord shine His face on you and be gracious to you."],
+    [["yisa", "adonai", "panav", "elecha", "veyasem", "lekha", "shalom"], "May the Lord turn His face toward you and give you peace."]]},
+  "kiddush": {name: "Kiddush", he: "קִדּוּשׁ", tr: "Kiddush", tags: "wine friday night shabbos sabbath dinner cup",
+    when: "Friday night at the table, over a full cup of wine or grape juice, before washing for challah.", why: "Kiddush means \"making holy\": Shabbat is announced over wine. It opens with the Torah's account of God resting on the seventh day.",
+    more: "On Saturday morning, a shorter Kiddush is said; it'll come in a later version.", lines: [
+    {h: "Said quietly"},
+    [["yom", "hashishi"], "The sixth day."],
+    {h: "Genesis 2:1–3"},
+    [["vaychulu", "hashamayim", "vehaaretz", "vekol", "tzevaam"], "The heavens and the earth were finished, and all they hold."],
+    [["vaychal", "elohim", "bayom", "hashevii", "melachto", "asher", "asah"], "On the seventh day God finished the work He had done,"],
+    [["vayishbot", "bayom", "hashevii", "mikol", "melachto", "asher", "asah"], "and on the seventh day He rested from all the work He had done."],
+    [["vayvarech", "elohim", "et", "yom", "hashevii", "vaykadesh", "oto"], "God blessed the seventh day and made it holy,"],
+    [["ki", "bo", "shavat", "mikol", "melachto"], "because on it He rested from all His work"],
+    [["asher", "bara", "elohim", "laasot"], "that God created and made."],
+    {h: "Over the wine"},
+    [["savri", "maranan", "verabanan", "verabotai"], "With your attention, friends:"],
+    ...BA, [["borei", "peri", "hagafen"], "who creates the fruit of the vine."],
+    {h: "For the day"},
+    ...BA, [["asher", "kidshanu", "bemitzvotav", "veratzah", "vanu"], "who made us holy with His commandments and delighted in us,"],
+    [["veshabbat", "kodsho", "beahavah", "uvratzon", "hinchilanu"], "and lovingly, gladly gave us His holy Shabbat,"],
+    [["zikaron", "lemaaseh", "vereshit"], "a reminder of the work of creation."],
+    [["ki", "hu", "yom", "techilah", "lemikraei", "kodesh"], "It is the first of the holy days,"],
+    [["zecher", "litziat", "mitzrayim"], "a reminder of leaving Egypt."],
+    [["ki", "vanu", "vacharta", "veotanu", "kidashta", "mikol", "haamim"], "For You chose us and made us holy among all the peoples,"],
+    [["veshabbat", "kodshecha", "beahavah", "uvratzon", "hinchaltanu"], "and lovingly, gladly gave us Your holy Shabbat."],
+    [[...OPEN, "mekadesh", "hashabbat"], "Blessed are You, Lord, who makes Shabbat holy."]]},
+  "washing": {name: "Washing hands", he: "נְטִילַת יָדַיִם", tr: "Netilat yadayim", tags: "wash hands water cup before bread challah",
+    when: "Before eating bread: pour water from a cup over each hand, usually twice, right then left. Say this while drying, then stay quiet until Hamotzi.", why: "A ritual washing, not a hygienic one: it recalls how priests washed before eating holy food.", lines: [
+    ...BA, [["asher", "kidshanu", "bemitzvotav"], "who made us holy with His commandments"],
+    [["vetzivanu", "al", "netilat", "yadayim"], "and commanded us to wash our hands."]]},
+  "hamotzi": {name: "Hamotzi", he: "הַמּוֹצִיא", tr: "Hamotzi", tags: "bread challah bagel pita sandwich toast rolls meal",
+    when: "Before eating bread. On Shabbat, over two challahs.", why: "One blessing over the bread covers the whole meal. On Shabbat the two loaves recall the double portion of manna that fell before each Shabbat in the desert.", lines: [
+    ...BA, [["hamotzi", "lechem", "min", "haaretz"], "who brings bread out of the earth."]]},
+
+  // ---------- Havdalah ----------
+  "wine": {name: "Wine", he: "בּוֹרֵא פְּרִי הַגָּפֶן", tr: "Borei p'ri hagafen", tags: "wine grape juice drink cup havdalah kiddush",
+    when: "Before drinking wine or grape juice.", why: "Wine gets its own blessing, above other drinks, because it marks every Jewish celebration.", lines: [
+    ...BA, [["borei", "peri", "hagafen"], "who creates the fruit of the vine."]]},
+  "spices": {name: "Spices", he: "בּוֹרֵא מִינֵי בְשָׂמִים", tr: "Borei minei v'samim", tags: "havdalah besamim smell cloves cinnamon saturday night",
+    when: "Havdalah: then smell the spices (cloves, cinnamon) and pass them around.", why: "A sweet smell to lift the spirit as Shabbat leaves.", lines: [
+    ...BA, [["borei", "minei", "vesamim"], "who creates kinds of spices."]]},
+  "fire": {name: "Fire", he: "בּוֹרֵא מְאוֹרֵי הָאֵשׁ", tr: "Borei m'orei ha'eish", tags: "havdalah candle braided flame saturday night",
+    when: "Havdalah: then hold your hands up to the braided candle and look at the light on your fingernails.", why: "You use the fire's light right away, so the blessing isn't for nothing.", lines: [
+    ...BA, [["borei", "meorei", "haesh"], "who creates the lights of fire."]]},
+  "havdalah": {name: "Havdalah", he: "הַבְדָּלָה", tr: "Havdalah", tags: "separation saturday night end of shabbat motzei shabbos",
+    when: "Saturday night, once three stars are out. Then drink the wine and put the candle out in it.", why: "Kiddush welcomes Shabbat over wine; Havdalah sends it off the same way.",
+    more: "Many families start with a few verses (Hineh El yeshuati); they'll come in a later version.", lines: [
+    ...BA, [["hamavdil", "bein", "kodesh", "lechol"], "who separates holy from ordinary,"],
+    [["bein", "or", "lechoshech"], "light from darkness,"],
+    [["bein", "yisrael", "laamim"], "Israel from the nations,"],
+    [["bein", "yom", "hashevii", "leshes", "yemei", "hamaaseh"], "the seventh day from the six working days."],
+    [[...OPEN, "hamavdil", "bein", "kodesh", "lechol"], "Blessed are You, Lord, who separates holy from ordinary."]]},
+
+  // ---------- Food ----------
+  "mezonot": {name: "Mezonot", he: "בּוֹרֵא מִינֵי מְזוֹנוֹת", tr: "Borei minei m'zonot", tags: "cake cookies crackers pasta noodles oatmeal cereal rice grain snack",
+    when: "Before grain foods that aren't bread: cake, cookies, crackers, pasta, oatmeal, rice.", why: "Bread is special enough for its own blessing; other foods from the five grains (wheat, barley, rye, oats, spelt) get this one.", lines: [
+    ...BA, [["borei", "minei", "mezonot"], "who creates kinds of nourishment."]]},
+  "haetz": {name: "Fruit from trees", he: "בּוֹרֵא פְּרִי הָעֵץ", tr: "Borei p'ri ha'eitz", tags: "fruit apple orange pear grapes nuts tree",
+    when: "Before fruit that grows on trees: apples, oranges, grapes, nuts.", why: "The test is a plant that stays year to year and grows new fruit on old branches.", lines: [
+    ...BA, [["borei", "peri", "haetz"], "who creates the fruit of the tree."]]},
+  "haadamah": {name: "From the ground", he: "בּוֹרֵא פְּרִי הָאֲדָמָה", tr: "Borei p'ri ha'adamah", tags: "vegetables veggies banana strawberries potato salad ground",
+    when: "Before vegetables, and fruit that grows from the ground: bananas, strawberries, melons.", why: "For plants that grow from the soil each year rather than on a lasting tree.", lines: [
+    ...BA, [["borei", "peri", "haadamah"], "who creates the fruit of the ground."]]},
+  "shehakol": {name: "Shehakol", he: "שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ", tr: "Shehakol nih'yah bidvaro", tags: "everything else meat fish eggs dairy milk cheese water drink juice coffee candy chocolate",
+    when: "Before everything else: meat, fish, eggs, dairy, water and drinks, candy.", why: "The catch-all blessing. If you're unsure which one applies, this one still counts.", lines: [
+    ...BA, [["shehakol", "nihyah", "bidvaro"], "by whose word everything came to be."]]},
+  "borei-nefashot": {name: "After eating", he: "בּוֹרֵא נְפָשׁוֹת", tr: "Borei n'fashot", tags: "after food snack drink grace after",
+    when: "After a snack or drink that wasn't bread.", why: "A short thank-you for food, said once you've eaten.",
+    more: "After grain foods, wine, or grapes, figs, olives, dates and pomegranates, a different short blessing (Al hamichya) is said instead. It'll come in a later version.", lines: [
+    ...BA, [["borei", "nefashot", "rabot", "vechesronan"], "who creates many living things and what they need,"],
+    [["al", "kol", "mah", "shebarata"], "for everything You have created"],
+    [["lehachayot", "bahem", "nefesh", "kol", "chai"], "to keep every living thing alive."],
+    [["barukh", "chei", "haolamim"], "Blessed is the Life of the worlds."]]},
+  "birkat": {name: "Grace after meals", he: "בִּרְכַּת הַמָּזוֹן", tr: "Birkat Hamazon", tags: "after bread meal benching bentsch grace",
+    when: "After a meal with bread.", why: "The one blessing the Torah itself asks for: \"You will eat, be satisfied, and bless\" (Deuteronomy 8:10).",
+    more: "This is the first of its four blessings, for food. The rest will come in a later version.", lines: [
+    ...BA, [["hazan", "et", "haolam", "kulo", "betuvo"], "who feeds the whole world in His goodness,"],
+    [["bechen", "bechesed", "uvrachamim"], "with grace, kindness and compassion."],
+    [["hu", "noten", "lechem", "lekhol", "basar"], "He gives food to every creature,"],
+    [["ki", "leolam", "chasdo"], "for His kindness is forever."],
+    [["uvetuvo", "hagadol", "tamid", "lo", "chasar", "lanu2"], "Through His great goodness we have never gone without,"],
+    [["vealnot", "yechsar", "lanu2", "mazon", "leolam", "vaed"], "and may we never go without food,"],
+    [["baavur", "shemo", "hagadol"], "for the sake of His great name."],
+    [["ki", "hu", "el", "zan", "umefarnes", "lakol"], "For He is God who feeds and provides for all,"],
+    [["umetiv", "lakol"], "does good to all,"],
+    [["umechin", "mazon", "lekhol", "beriyotav", "asher", "bara"], "and prepares food for all the creatures He made."],
+    [[...OPEN, "hazan", "et", "hakol"], "Blessed are You, Lord, who feeds all."]]},
+
+  // ---------- Daily ----------
+  "modeh-ani": {name: "Modeh Ani", he: "מוֹדֶה אֲנִי", tr: "Modeh ani", tags: "morning wake up waking first thing",
+    when: "First thing on waking, still in bed. A woman says modah.", why: "Sleep was seen as a little like death; waking up is getting your soul back. No God's name is said, so you can say it before washing.", lines: [
+    [["modeh", "ani", "lefanecha"], "I thank You,"],
+    [["melekh", "chaiK", "vekayam"], "living and lasting King,"],
+    [["shehechezarta", "bi", "nishmati", "bechemlah"], "for giving my soul back to me with compassion."],
+    [["rabah", "emunatecha"], "Great is Your faithfulness."]]},
+  "shema": {name: "Shema", he: "שְׁמַע יִשְׂרָאֵל", tr: "Sh'ma Yisrael", tags: "bedtime night morning shema yisrael hear o israel",
+    when: "Morning and night, and at bedtime. Cover your eyes for the first line.", why: "The central line of Jewish belief, from Deuteronomy 6:4. Many say it with children at bedtime.",
+    more: "The paragraph that follows, V'ahavta, will come in a later version.", lines: [
+    [["shema", "yisrael", "adonai", "eloheinu", "adonai", "echad"], "Hear, Israel: the Lord is our God, the Lord is One."],
+    {h: "Quietly"},
+    [["barukh", "shem", "kevod", "malchuto", "leolam", "vaed"], "Blessed is the name of His glorious kingdom forever and ever."]]},
+
+  // ---------- Life moments ----------
+  "travel": {name: "Traveler's prayer", he: "תְּפִלַּת הַדֶּרֶךְ", tr: "T'filat haderech", tags: "travel trip flight plane car drive road journey",
+    when: "Once you're on the road out of town, or once a plane takes off. Once a day.", why: "A prayer for a safe journey, from the Talmud (Berakhot 29b).",
+    more: "Siddurim differ a little here: some add or leave out a phrase or two.", lines: [
+    [["yehi", "ratzon", "milfanecha", "adonai", "eloheinu", "veelohei", "avoteinu"], "May it be Your will, Lord our God and God of our ancestors,"],
+    [["shetolichenu", "leshalom", "vetatzidenu", "leshalom"], "to lead us in peace, guide our steps in peace,"],
+    [["vetadrichenu", "leshalom"], "direct us in peace,"],
+    [["vetagienu", "limchoz", "cheftzenu"], "and bring us where we want to go"],
+    [["lechayim", "ulesimcha", "uleshalom"], "in life, joy and peace."],
+    {h: "If you're coming back the same day"},
+    [["vetachzirenu", "leshalom"], "And bring us home in peace."],
+    [["vetatzilenu", "mikaf", "kol", "oyev", "veorev"], "Save us from every enemy and ambush,"],
+    [["velistim", "vechayot", "raot", "baderech"], "bandits and wild animals on the way,"],
+    [["umikol", "minei", "puraniyot", "hamitragshot", "lavo", "laolam"], "and every kind of disaster that strikes the world."],
+    [["vetishlach", "beracha", "bechol", "maaseh", "yadeinu"], "Bless all the work of our hands,"],
+    [["vetitenenu", "lechen", "ulechesed", "ulerachamim"], "and let us find grace, kindness and compassion"],
+    [["beeinecha", "uveeinei", "chol", "roeinu"], "in Your eyes and in the eyes of all who see us."],
+    [["vetishma", "kolv", "tachanuneinu"], "Hear our pleas,"],
+    [["ki", "el", "shomea", "tefilah", "vetachanun", "atahp"], "for You are God who hears prayer and pleading."],
+    [[...OPEN, "shomea", "tefilah"], "Blessed are You, Lord, who hears prayer."]]},
+  "mezuzah": {name: "Putting up a mezuzah", he: "לִקְבּוֹעַ מְזוּזָה", tr: "Likbo'a m'zuzah", tags: "new home house apartment door moving",
+    when: "Moving in: hold the mezuzah against the right doorpost, say this, then fix it in place.", why: "The mezuzah holds the Shema on a small scroll, for the verse \"write them on the doorposts of your house\".", lines: [
+    ...BA, [["asher", "kidshanu", "bemitzvotav"], "who made us holy with His commandments"],
+    [["vetzivanu", "likboa", "mezuzah"], "and commanded us to put up a mezuzah."]]},
+  "good-news": {name: "Good news", he: "הַטּוֹב וְהַמֵּטִיב", tr: "Hatov v'hameitiv", tags: "good news birth baby celebration wine",
+    when: "Good news that's good for others too, like a birth in the family. Also over a second, different wine at a meal.", why: "For good that's shared: God is good to me and does good to others.", lines: [
+    ...BA, [["hatov", "vehametiv"], "who is good and does good."]]},
+  "rainbow": {name: "Rainbow", he: "זוֹכֵר הַבְּרִית", tr: "Zocheir hab'rit", tags: "rainbow weather sky",
+    when: "On seeing a rainbow.", why: "The rainbow was the sign of God's promise to Noah never to flood the world again.", lines: [
+    ...BA, [["zocher", "habrit"], "who remembers the covenant,"],
+    [["veneeman", "bivrito", "vekayam", "bemaamaro"], "is faithful to it, and keeps His word."]]},
+  "thunder": {name: "Thunder", he: "שֶׁכֹּחוֹ וּגְבוּרָתוֹ", tr: "Shekocho ug'vurato", tags: "thunder storm weather",
+    when: "On hearing thunder, once per storm.", why: "A storm's power is a glimpse of the Creator's.", lines: [
+    ...BA, [["shekocho", "ugvurato", "malei", "olam"], "whose strength and power fill the world."]]},
+  "lightning": {name: "Lightning", he: "עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית", tr: "Oseh ma'aseih v'reishit", tags: "lightning storm weather shooting star mountains ocean",
+    when: "On seeing lightning, once per storm. Also for great sights of nature: high mountains, a shooting star.", why: "Wonders that look like creation happening all over again.", lines: [
+    ...BA, [["oseh", "maaseh", "vereshit"], "who does the work of creation."]]},
+  "dayan": {name: "On hearing of a death", he: "דַּיַּן הָאֱמֶת", tr: "Dayan ha'emet", tags: "death loss funeral passed away died condolence",
+    when: "On hearing that someone has died. Most people say only the short form: Baruch dayan ha'emet.", why: "Accepting what can't be understood. Mourners say the full form at the funeral.", lines: [
+    ...BA, [["dayan", "haemet"], "the true Judge."]]},
+};
+
+// Occasions, in the order things are said. An item may override when/why/name for that occasion.
+const O = [
+  {id: "shabbat", name: "Shabbat evening", he: "לֵיל שַׁבָּת", when: "Friday night", lede: "From the candles to the first bite of challah, in order.",
+    items: ["s-candles", "children", "kiddush", "washing", "hamotzi"]},
+  {id: "havdalah", name: "Havdalah", he: "הַבְדָּלָה", when: "Saturday night", lede: "Ending Shabbat with wine, spices and a braided candle, in order.",
+    items: ["wine", "spices", "fire", "havdalah"]},
+  {id: "meals", name: "Meals and snacks", he: "בְּרָכוֹת הַנֶּהֱנִין", when: "Before and after eating", lede: "Each food has its blessing. Type what you're eating to find yours.",
+    items: ["washing", "hamotzi", "mezonot", "wine", "haetz", "haadamah", "shehakol", "borei-nefashot", "birkat"]},
+  {id: "daily", name: "Waking up and bedtime", he: "בֹּקֶר וָעֶרֶב", when: "Every day", lede: "The first words of the morning and the last of the night.",
+    items: ["modeh-ani", "shema"]},
+  {id: "moments", name: "Life moments", he: "רְגָעִים", when: "Whenever they happen", lede: "Firsts, journeys, a new home, the weather, news good and hard.",
+    items: ["shehecheyanu", "travel", "mezuzah", "good-news", "rainbow", "thunder", "lightning", "dayan"]},
+  {id: "hanukkah", name: "Hanukkah", he: "חֲנֻכָּה", when: "Eight nights in Kislev", lede: "What to say when you light the candles, in order. New to the holiday? <a class=\"storylink\" href=\"#story\" data-story>Read the story</a>.",
+    items: [{b: "h-candles", name: "The candle blessing"}, "h-miracles",
+      {b: "shehecheyanu", when: "First night only, after the other two blessings.", why: "Gratitude for being alive to reach this moment. It's said at firsts, so only on the first night.", first: true},
+      "h-hanerot", "h-maoz"]},
+];
+
+// Foods for the finder. s7: one of the seven species (after-blessing is Al ha'etz / Al hamichya, not Borei nefashot).
+const F = (b, list, o = {}) => list.split(",").map(f => ({f: f.trim(), b, ...o}));
+const FOODS = [
+  ...F("hamotzi", "bread, challah, bagel, pita, rolls, sandwich, toast, wrap"),
+  ...F("hamotzi", "pizza", {note: "as a meal; as a small snack many say Mezonot"}),
+  ...F("mezonot", "cake, cookies, crackers, pretzels, pasta, noodles, oatmeal, cereal, muffin, pancakes, waffles, couscous, granola, donut, croissant", {s7: 1}),
+  ...F("mezonot", "rice", {note: "after it: Borei nefashot"}),
+  ...F("wine", "wine, grape juice", {s7: 1}),
+  ...F("haetz", "apple, pear, peach, plum, cherries, orange, grapefruit, clementine, lemon, mango, kiwi, apricot, nectarine, avocado, blueberries, almonds, walnuts, pecans, cashews, pistachios, coconut"),
+  ...F("haetz", "grapes, raisins, figs, olives, dates, pomegranate", {s7: 1}),
+  ...F("haadamah", "banana, strawberries, pineapple, watermelon, melon, cantaloupe, carrots, cucumber, tomato, lettuce, salad, potatoes, sweet potato, broccoli, peppers, corn, peanuts, sunflower seeds, potato chips, french fries, vegetables"),
+  ...F("shehakol", "meat, chicken, fish, eggs, cheese, milk, yogurt, ice cream, water, juice, soda, coffee, tea, chocolate, candy, mushrooms, beer, soup"),
+];
+
+// ---- indexes ----
+const norm = it => typeof it === "string" ? {b: it} : it;
+O.forEach(o => o.items = o.items.map(norm));
+const OCC = Object.fromEntries(O.map(o => [o.id, o]));
+const inOcc = {};      // blessing id -> occasion ids
+O.forEach(o => o.items.forEach(it => (inOcc[it.b] ||= []).push(o.id)));
+const where = {};      // word id -> blessing ids it appears in
+Object.entries(B).forEach(([bid, b]) => b.lines.forEach(l => Array.isArray(l) && l[0].forEach(w => (where[w] ||= new Set()).add(bid))));
+const home = bid => inOcc[bid][0];
+const nameOf = (bid, occ) => (occ && OCC[occ].items.find(i => i.b === bid)?.name) || B[bid].name;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const store = {get: k => {try {return localStorage.getItem(k)} catch (e) {return null}}, set: (k, v) => {try {localStorage.setItem(k, v)} catch (e) {}}};
+const ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`;
+
+// ---- dates ----
+// Hanukkah starts at sundown on these days (25 Kislev 5787, 5788)
+const HAN = [new Date(2026, 11, 4), new Date(2027, 11, 24)];
+function hanukkahNight(d = new Date()) {
+  const today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  for (const s of HAN) { const n = Math.round((today - s) / 864e5) + 1; if (n >= 1 && n <= 8) return n; }
+  return null;
+}
+function nowCards() {
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, dow = d.getDay(), hn = hanukkahNight(d), out = [];
+  if (hn) out.push({go: "hanukkah", t: `Hanukkah, night ${hn}`, s: dow === 5 ? "It's Friday: light the Hanukkah candles first, then Shabbat candles." : dow === 6 ? "Light once Shabbat has ended." : `Tonight: ${hn} candle${hn > 1 ? "s" : ""} and the shamash.`});
+  if (dow === 5 && h >= 10) out.push({go: "shabbat", t: "Shabbat starts tonight", s: "Candles, blessing the children, Kiddush, challah."});
+  if (dow === 6 && h >= 15) out.push({go: "havdalah", t: "Havdalah tonight", s: "Once three stars are out: wine, spices, fire."});
+  if (h >= 4.5 && h < 11) out.push({go: "daily-modeh-ani", t: "Good morning", s: "Modeh Ani, the first words of the day."});
+  if (h >= 19.5 || h < 3) out.push({go: "daily-shema", t: "Bedtime", s: "The Shema, said lying down."});
+  if (out.length < 3) out.push({go: "meals", t: "Eating something?", s: "Type the food in the search to find its blessing."});
+  return out.slice(0, 3);
+}
+
+// ---- search ----
+const strip = s => String(s).normalize("NFC").replace(/[֑-ׇ]/g, "").replace(/[־]/g, " ").toLowerCase().replace(/['’`]/g, "").replace(/ch|kh/g, "h").replace(/(.)\1/g, "$1");
+const docs = Object.entries(B).map(([id, b]) => ({id,
+  top: strip([b.name, b.tr, b.he, ...(inOcc[id] || []).map(o => nameOf(id, o))].join(" ")),
+  mid: strip([b.tags, (inOcc[id] || []).map(o => OCC[o].name + " " + OCC[o].when).join(" ")].join(" ")),
+  low: strip([b.when, b.lines.filter(Array.isArray).map(l => l[1] + " " + l[0].map(w => L[w].translit + " " + L[w].form).join(" ")).join(" ")].join(" "))}));
+function search(q) {
+  const terms = strip(q).split(/\s+/).filter(Boolean);
+  if (!terms.length) return {foods: [], hits: []};
+  const foods = FOODS.filter(f => terms.every(t => strip(f.f).split(" ").some(w => w.startsWith(t)) || strip(f.f).startsWith(terms.join(" "))));
+  const hits = docs.map(d => {
+    let sc = 0;
+    for (const t of terms) {
+      const s = d.top.split(" ").some(w => w.startsWith(t)) ? 10 : d.top.includes(t) ? 6 : d.mid.includes(t) ? 4 : d.low.includes(t) ? 1 : 0;
+      if (!s) return null; sc += s;
+    }
+    return {id: d.id, sc};
+  }).filter(Boolean).sort((a, b) => b.sc - a.sc);
+  return {foods: foods.slice(0, 6), hits: hits.slice(0, 12)};
+}
+const afterFor = f => f.b === "hamotzi" ? "After: Grace after meals" : f.s7 ? "After: Al hamichya / Al ha'etz (not in the app yet)" : "After: Borei n'fashot";
+const foodHTML = f => `<a class="food" href="#meals-${f.b}"><b>${esc(f.f)}</b><span class="arrow">→</span><span class="bl">${esc(B[f.b].tr)}</span><span class="he heF" lang="he">${esc(B[f.b].he)}</span><small>${esc(B[f.b].name)}${f.note ? " · " + esc(f.note) : ""} · ${afterFor(f)}</small></a>`;
+
+// ---- views ----
+let lastQ = "", route = {occ: null, b: null}, night = hanukkahNight() || 1;
+function render() {
+  closePop();
+  if (!route.occ) renderHome(); else renderOcc();
+}
+
+function renderHome() {
+  document.title = "Hebrew Blessings";
+  $("#app").innerHTML = `
+  <header class="band"><div class="wrap">
+    <h1>Hebrew blessings</h1>
+    <p class="lede">Find the blessing for the moment you're in. Tap any Hebrew word to see what it means.</p>
+    <div class="search">${ICON}<input id="q" type="search" autocomplete="off" enterkeyhint="go" aria-label="Search blessings" placeholder="A moment, a blessing or a food: Shabbat, apple, travel…"></div>
+    <p class="kicker">Right now</p>
+    <div class="now">${nowCards().map(c => `<button class="nowc" data-go="${c.go}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></button>`).join("")}</div>
+  </div></header>
+  <main class="band"><div class="wrap" id="results"></div></main>`;
+  const q = $("#q");
+  q.value = lastQ;
+  drawResults();
+  q.addEventListener("input", () => { lastQ = q.value; drawResults(); });
+  q.addEventListener("keydown", e => { if (e.key === "Enter") { const a = $("#results a"); if (a) location.hash = a.getAttribute("href"); } });
+  if (matchMedia("(hover:hover)").matches) q.focus({preventScroll: true});
+}
+function drawResults() {
+  const q = $("#q").value.trim(), box = $("#results");
+  if (!q) {
+    box.innerHTML = `<div class="occs">${O.map(o => `
+      <section class="occ"><div class="occ-h"><h2><a href="#${o.id}">${esc(o.name)}</a></h2><span class="he heS" lang="he">${esc(o.he)}</span></div>
+      <p class="w2">${esc(o.when)}</p>
+      <div class="chips">${o.items.map(it => `<a class="chip" href="#${o.id}-${it.b}">${esc(it.name || B[it.b].name)}</a>`).join("")}</div></section>`).join("")}</div>`;
+    return;
+  }
+  const {foods, hits} = search(q);
+  box.innerHTML = (foods.length ? `<p class="rh">Foods</p>${foods.map(foodHTML).join("")}<div style="height:18px"></div>` : "") +
+    (hits.length ? `<p class="rh">Blessings</p><ul class="res">${hits.map(({id}) => { const b = B[id], o = home(id); return `<li><a class="ri" href="#${o}-${id}"><b>${esc(b.name)}</b><span class="he heR" lang="he">${esc(b.he)}</span><span class="sub">${esc(b.tr)} · ${esc(inOcc[id].map(x => OCC[x].name).join(", "))}<br>${esc(b.when)}</span></a></li>`; }).join("")}</ul>` : "") +
+    (!foods.length && !hits.length ? `<p class="empty">Nothing for “${esc(q)}” yet. Try a moment (Friday night, travel, bedtime) or a food. If it's a food not listed, Shehakol is the catch-all.</p>` : "");
+}
+
+function renderOcc() {
+  const o = OCC[route.occ], it = o.items.find(i => i.b === route.b) || o.items[0];
+  route.b = it.b;
+  const han = o.id === "hanukkah";
+  document.title = `${nameOf(it.b, o.id)} · ${o.name} · Hebrew Blessings`;
+  $("#app").innerHTML = `
+  <header class="band"><div class="wrap ${han ? "top" : ""}">
+    <div>
+      <a class="back" href="#home">← All blessings</a>
+      <h1>${esc(o.name)}</h1>
+      <p class="lede">${o.lede}</p>
+      ${han ? `<div class="nights" id="nights"></div><p class="how">Add candles from right to left; light the newest one first, with the shamash.</p>` : ""}
+      ${o.id === "meals" ? `<div class="finder"><div class="search">${ICON}<input id="fq" type="search" autocomplete="off" aria-label="Find a food" placeholder="What are you eating? apple, pasta, coffee…"></div><div id="ff"></div></div>` : ""}
+    </div>
+    ${han ? `<svg class="menorah" id="menorah" viewBox="0 0 380 210" role="img" aria-label="Menorah"></svg>` : ""}
+  </div></header>
+  <nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+  <main class="band"><div class="wrap" id="main"></div></main>
+  ${han ? STORY : ""}`;
+  if (han) { drawNights(); drawMenorah(); }
+  if (o.id === "meals") $("#fq").addEventListener("input", e => { const r = search(e.target.value).foods; $("#ff").innerHTML = e.target.value.trim() ? (r.length ? r.slice(0, 3).map(foodHTML).join("") : `<p class="how">Not on the list yet. When unsure, Shehakol covers any food.</p>`) : ""; });
+  drawTabs(); drawPrayer();
+  scrollTo({top: 0});
+}
+function drawTabs() {
+  const o = OCC[route.occ];
+  $("#tabs").innerHTML = o.items.map(it => `<button class="tab" role="tab" id="tab-${it.b}" data-tab="${it.b}" aria-selected="${it.b === route.b}">${esc(it.name || B[it.b].name)}${it.first ? "<small>night 1</small>" : ""}</button>`).join("");
+  $("#tab-" + route.b)?.scrollIntoView({block: "nearest", inline: "center"});
+}
+function drawPrayer() {
+  const o = OCC[route.occ], i = o.items.findIndex(x => x.b === route.b), it = o.items[i], p = B[it.b], prev = o.items[i - 1], next = o.items[i + 1];
+  const showTr = store.get("tr") !== "0", showEn = store.get("en") !== "0";
+  let li = 0;
+  $("#main").innerHTML = `
+    <div class="ph"><div><h2>${esc(it.name || p.name)}</h2><p class="when">${esc(it.when || p.when)}</p><p class="why">${esc(it.why || p.why)}</p></div><div class="he heT" lang="he">${esc(p.he)}</div></div>
+    ${it.first && night !== 1 ? `<p class="skip">Night ${night}: skip this one. Shehecheyanu is said only on the first night.</p>` : ""}
+    <div class="bar">
+      <div class="player"><button class="play" id="play" aria-label="Play recording"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"/></svg></button><div class="track"><i></i></div><span class="ptxt" id="ptxt">Recording coming soon</span></div>
+      <div class="tog"><label><input type="checkbox" id="t-tr" ${showTr ? "checked" : ""}>Transliteration</label><label><input type="checkbox" id="t-en" ${showEn ? "checked" : ""}>English</label></div>
+    </div>
+    <ol class="lines ${showTr ? "" : "hide-tr"} ${showEn ? "" : "hide-en"}" id="lines">${p.lines.map(l => {
+      if (!Array.isArray(l)) return `<li class="lh">${esc(l.h)}</li>`;
+      const [ws, en] = l, n = li++;
+      return `<li class="ln">
+        <p class="il he" lang="he">${ws.map((id, wi) => `<button class="w" data-id="${id}" data-k="${n}-${wi}">${esc(L[id].form)}</button>`).join(" ")}</p>
+        <p class="tr">${ws.map((id, wi) => `<span class="tw" tabindex="0" data-id="${id}" data-k="${n}-${wi}">${esc(L[id].translit)}</span>`).join(" ")}</p>
+        <p class="en">${esc(en)}</p></li>`; }).join("")}</ol>
+    ${p.more ? `<p class="more-v">${esc(p.more)}</p>` : ""}
+    <div class="next">${prev ? `<button data-tab="${prev.b}">← ${esc(prev.name || B[prev.b].name)}</button>` : "<span></span>"}${next ? `<button data-tab="${next.b}">Next: ${esc(next.name || B[next.b].name)} →</button>` : ""}</div>`;
+}
+
+// ---- Hanukkah menorah ----
+function drawNights() {
+  const tn = hanukkahNight();
+  $("#nights").innerHTML = `<span>${tn ? (night === tn ? `Tonight is night ${tn}` : `Night ${night}`) : "Pick a night"}</span>` +
+    [...Array(8)].map((_, k) => `<button aria-pressed="${k + 1 === night}" data-n="${k + 1}" aria-label="Night ${k + 1}">${k + 1}</button>`).join("");
+}
+function drawMenorah() {
+  const xs = [...Array(9)].map((_, i) => 30 + i * 40), cx = xs[4];
+  let s = `<defs><radialGradient id="fl" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff8a1e"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd35a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd35a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silver" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6fd"/><stop offset="1" stop-color="#aeb9dc"/></linearGradient></defs>`;
+  for (let k = 1; k <= 4; k++) s += `<path d="M${cx - k * 40} 128 Q${cx - k * 40} ${128 + k * 13} ${cx} ${128 + k * 13} Q${cx + k * 40} ${128 + k * 13} ${cx + k * 40} 128" fill="none" stroke="url(#silver)" stroke-width="5"/>`;
+  s += `<rect x="${cx - 5}" y="104" width="10" height="84" rx="3" fill="url(#silver)"/><path d="M${cx - 46} 202 Q${cx} 178 ${cx + 46} 202 Z" fill="url(#silver)"/><rect x="${cx - 54}" y="200" width="108" height="6" rx="3" fill="#aeb9dc"/>`;
+  xs.forEach((x, i) => {
+    const sh = i === 4, cupY = sh ? 98 : 122, slot = i < 4 ? i : i - 1, lit = sh || slot >= 8 - night;
+    s += `<path d="M${x - 11} ${cupY} h22 l-4 9 h-14 Z" fill="url(#silver)"/>`;
+    if (!lit) return;
+    const top = cupY - 46;
+    s += `<circle cx="${x}" cy="${top - 10}" r="22" fill="url(#glow)"/><rect x="${x - 6}" y="${top}" width="12" height="46" rx="2" fill="${sh ? "#ffffff" : (slot % 2 ? "#dfe7ff" : "#ffffff")}"/><rect x="${x + 2}" y="${top}" width="4" height="46" fill="#1d3fbf" opacity=".12"/>
+      <line x1="${x}" y1="${top}" x2="${x}" y2="${top - 4}" stroke="#2a2a2a" stroke-width="1.5"/>
+      <path class="flame" style="animation-delay:-${(i * 0.37) % 2}s" d="M${x} ${top - 26} C${x + 8} ${top - 14} ${x + 7} ${top - 4} ${x} ${top - 3} C${x - 7} ${top - 4} ${x - 8} ${top - 14} ${x} ${top - 26} Z" fill="url(#fl)"/>`;
+  });
+  $("#menorah").innerHTML = s;
+  $("#menorah").setAttribute("aria-label", `Menorah for night ${night}: ${night} candle${night > 1 ? "s" : ""} and the shamash`);
+}
+const STORY = `<section class="band story" id="story-sec" aria-labelledby="story-h"><div class="wrap">
+  <h2 id="story-h">The Hanukkah story</h2>
+  <p class="sub">A small revolt against an empire that had banned Judaism, and the Temple taken back. Hanukkah means "dedication".</p>
+  <ol class="tl">
+    <li><span class="yr">167 BCE</span><div><h3>Judaism is banned</h3><p>Judea belongs to the Seleucids, a Greek kingdom ruled from Syria. King Antiochus IV outlaws Shabbat, circumcision and Torah study, and turns the Temple in Jerusalem over to Zeus. Some Jews who had taken up Greek ways back him; others refuse.</p></div></li>
+    <li><span class="yr">167 BCE</span><div><h3>An old priest says no</h3><p>In the village of Modi'in, the priest Mattathias (Matityahu) is ordered to sacrifice to the Greek gods. He refuses, kills the king's officer and a Jew who steps up to do it, and flees to the hills with his five sons.</p></div></li>
+    <li><span class="yr">166–164 BCE</span><div><h3>Judah the Maccabee</h3><p>His son Judah leads a guerrilla war against a far bigger army. "Maccabee" probably means "the hammer".</p></div></li>
+    <li><span class="yr">164 BCE</span><div><h3>The Temple is rededicated</h3><p>They retake Jerusalem, clean the Temple, build a new altar and dedicate it on 25 Kislev, with eight days of celebration. That's the חֲנֻכַּת הַמִּזְבֵּחַ, "dedication of the altar", in Ma'oz Tzur.</p></div></li>
+    <li><span class="yr">Later</span><div><h3>The oil</h3><p>The Talmud, written centuries later, tells of one day's pure oil that burned for eight. It's why we light for eight nights, adding one candle each night.</p></div></li>
+    <li><span class="yr">To 63 BCE</span><div><h3>The Hasmoneans</h3><p>The Maccabee family rules Judea as kings for about a century, until Rome takes over.</p></div></li>
+  </ol></div></section>`;
+
+// ---- word popover: layer 1 = word, how to say it, what it means here; "More" = how it's built, root, where else ----
+const pop = $("#pop");
+let deep = store.get("deep") === "1", anchor = null;
+function openPop(id, el) {
+  const w = L[id], g = w.short_gloss || {};
+  const also = [...(where[id] || [])].filter(b => b !== route.b).slice(0, 8);
+  pop.innerHTML = `<button class="x" aria-label="Close">×</button>
+    <p class="pf he" lang="he">${esc(w.form)}</p><p class="pt">${esc(w.translit)}</p>
+    <p class="pg">${esc(w.form_translation)}</p>${g.disambiguator ? `<p class="pd">${esc(g.disambiguator)}</p>` : ""}
+    <button class="deeper">More about this word</button>
+    <div class="dd">
+      ${w.parts ? `<div class="row"><b>How it's built</b><div class="parts">${w.parts.map(([h, e]) => `<span><span class="he" lang="he">${esc(h)}</span>${esc(e)}</span>`).join("")}</div></div>` : ""}
+      ${w.term && w.term !== w.form ? `<div class="row"><b>Dictionary form</b><span class="he" lang="he" style="font-size:20px">${esc(w.term)}</span></div>` : ""}
+      ${w.root ? `<div class="row"><b>Root</b><span class="he" lang="he" dir="rtl" style="font-size:20px">${esc(w.root[0])}</span> · ${esc(w.root[1])}</div>` : ""}
+      ${w.note ? `<div class="row">${esc(w.note)}</div>` : ""}
+      ${also.length ? `<div class="row also"><b>Also in</b>${also.map(b => { const o = inOcc[b].includes(route.occ) ? route.occ : home(b); return `<a data-go="${o}-${b}" tabindex="0">${esc(nameOf(b, o))}</a>`; }).join("")}</div>` : ""}
+    </div>`;
+  pop.classList.toggle("deep", deep);
+  document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+  document.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(e => e.classList.add("on"));
+  anchor = el; place(); pop.classList.add("open");
+  pop.querySelector(".x").focus({preventScroll: true});
+}
+function place() {
+  if (!anchor) return;
+  const sheet = innerWidth < 600;
+  pop.classList.toggle("sheet", sheet);
+  if (sheet) return;
+  const r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.min(Math.max(r.left + r.width / 2 - pw / 2, 12), innerWidth - pw - 12);
+  const below = r.bottom + 10 + ph < innerHeight || r.top < ph + 20;
+  pop.style.left = left + scrollX + "px";
+  pop.style.top = (below ? r.bottom + 10 : r.top - ph - 10) + scrollY + "px";
+}
+function closePop() {
+  if (!anchor) return;
+  pop.classList.remove("open");
+  document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+  const a = anchor; anchor = null;
+  if (document.body.contains(a)) a.focus({preventScroll: true});
+}
+
+// ---- routing: #home , #occasion , #occasion-blessing (occasion ids have no hyphen) ----
+const LEGACY = {candles: "h-candles", miracles: "h-miracles", shehecheyanu: "shehecheyanu", hanerot: "h-hanerot", "maoz-tzur": "h-maoz"};
+function parse() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (LEGACY[h]) return {occ: "hanukkah", b: LEGACY[h]};
+  const i = h.indexOf("-"), occ = i < 0 ? h : h.slice(0, i), b = i < 0 ? null : h.slice(i + 1);
+  return OCC[occ] ? {occ, b: b || null} : {occ: null, b: null};
+}
+function setTab(b) {
+  route.b = b; closePop(); drawTabs(); drawPrayer();
+  document.title = `${nameOf(b, route.occ)} · ${OCC[route.occ].name} · Hebrew Blessings`;
+  history.replaceState(null, "", `#${route.occ}-${b}`);
+}
+addEventListener("hashchange", () => {
+  const r = parse();
+  if (r.occ && r.occ === route.occ && r.b) { setTab(r.b); scrollTo({top: $("nav").offsetTop, behavior: "smooth"}); return; }
+  route = r; render();
+});
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const n = t.closest("[data-n]");
+  if (n) { night = +n.dataset.n; drawNights(); drawMenorah(); drawPrayer(); return; }
+  const word = t.closest(".w,.tw");
+  if (word) { e.stopPropagation(); anchor === word ? closePop() : openPop(word.dataset.id, word); return; }
+  const tab = t.closest("[data-tab]");
+  if (tab) { setTab(tab.dataset.tab); if (!tab.classList.contains("tab")) scrollTo({top: $("nav").offsetTop, behavior: "smooth"}); return; }
+  const go = t.closest("[data-go]");
+  if (go) { location.hash = "#" + go.dataset.go; return; }
+  if (t.closest("[data-story]")) { e.preventDefault(); $("#story-sec").scrollIntoView({behavior: "smooth"}); return; }
+  if (t.closest(".deeper")) { deep = true; store.set("deep", "1"); pop.classList.add("deep"); place(); return; }
+  if (t.closest(".x")) { closePop(); return; }
+  if (t.closest("#play")) { $("#ptxt").textContent = "No recording yet: coming in a later version"; return; }
+  if (!t.closest("#pop")) closePop();
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "t-tr") { store.set("tr", e.target.checked ? "1" : "0"); $("#lines").classList.toggle("hide-tr", !e.target.checked); }
+  if (e.target.id === "t-en") { store.set("en", e.target.checked ? "1" : "0"); $("#lines").classList.toggle("hide-en", !e.target.checked); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closePop();
+  if (e.key === "Enter" && e.target.matches(".tw,.also a")) e.target.click();
+  if (e.key === "/" && !route.occ && document.activeElement?.id !== "q") { e.preventDefault(); $("#q")?.focus(); }
+  if (e.target.matches(".tab") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const its = OCC[route.occ].items, i = its.findIndex(x => x.b === route.b) + (e.key === "ArrowRight" ? 1 : -1);
+    if (its[i]) { setTab(its[i].b); $("#tab-" + its[i].b).focus(); }
+  }
+});
+const hv = (e, on) => { const k = e.target.closest?.("[data-k]"); if (k) document.querySelectorAll(`[data-k="${k.dataset.k}"]`).forEach(x => x.classList.toggle("hv", on)); };
+document.addEventListener("mouseover", e => hv(e, true));
+document.addEventListener("mouseout", e => hv(e, false));
+addEventListener("resize", place);
+
+route = parse(); render();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* VOICE warm and family: a few hues, lots of air, the Hebrew is the star
+   IDEA a printed blessings card you keep by the table; arrive and find the moment fast
+   COLOUR royal blue band, white page, candle gold only on flames and the selected word
+   TYPE Frank Ruhl Libre (siddur Hebrew + titles) + Assistant (transliteration, UI) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#111a3a,#eef1fb);--muted:light-dark(#55607f,#a7b0cf);--line:light-dark(#dfe4f3,#26315c);--soft:light-dark(#eef2ff,#141f4a);--blue:light-dark(#1d3fbf,#8ea6ff);--band:light-dark(#1d3fbf,#13286f);--flame:#ffb21e;--hi:light-dark(#fff1cc,#4a3a10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+.he{font-family:"Frank Ruhl Libre","Times New Roman",serif}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--band);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:center}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{margin:0 0 20px;color:#dce3ff;max-width:34em}
+.lede a,.storylink{color:#fff;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:6px;color:#dce3ff;font-weight:600;text-decoration:none;margin:0 0 12px;min-height:40px}
+.back:hover{color:#fff}
+.nights{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nights span{color:#dce3ff;margin-right:6px;font-weight:600}
+.nights button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font:600 16px Assistant,sans-serif;cursor:pointer}
+.nights button[aria-pressed=true]{background:#fff;color:#1d3fbf;border-color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,.tw:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.how{margin:12px 0 0;font-size:15px;color:#dce3ff}
+.menorah{width:100%;height:auto;display:block;max-height:260px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1)}50%{transform:scale(.94,1.07)}100%{transform:scale(1.04,.96)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+
+/* search */
+.search{position:relative;max-width:720px}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#55607f;pointer-events:none}
+.search input{width:100%;border:0;border-radius:999px;background:#fff;color:#111a3a;font:500 19px Assistant,sans-serif;padding:16px 20px 16px 52px;box-shadow:0 6px 24px #0b123033}
+.search input::placeholder{color:#7a84a3}
+.search input:focus-visible{outline:0;box-shadow:0 0 0 3px var(--flame),0 6px 24px #0b123033}
+.kicker{font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#dce3ff;margin:22px 0 8px}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:960px}
+.nowc{display:block;text-align:left;background:#ffffff14;border:1px solid #ffffff40;border-radius:14px;padding:12px 16px;color:#fff;font:inherit;cursor:pointer}
+.nowc:hover{background:#ffffff26}
+.nowc b{display:block;font-size:18px}
+.nowc span{display:block;color:#dce3ff;font-size:15px;line-height:1.4}
+
+/* home */
+.occs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.occ{border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px}
+.occ-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.occ h2{font:700 26px/1.1 "Frank Ruhl Libre",serif;margin:0}
+.occ h2 a{color:inherit;text-decoration:none}
+.occ h2 a:hover{color:var(--blue)}
+.occ .heS{font-size:22px;color:var(--blue);direction:rtl;white-space:nowrap}
+.occ .w2{margin:2px 0 0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 15px Assistant,sans-serif;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--blue)}
+.rh{font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.res{list-style:none;margin:0 0 28px;padding:0;max-width:860px}
+.ri{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;border-radius:6px}
+.ri:hover{background:var(--soft)}
+.ri b{font-size:19px}
+.ri .sub{grid-column:1;color:var(--muted);font-size:15px;line-height:1.4}
+.ri .heR{grid-row:1/span 2;grid-column:2;font-size:24px;color:var(--blue);direction:rtl}
+.ri mark{background:var(--hi);color:inherit;border-radius:3px}
+.food{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--hi);border-radius:14px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none;max-width:860px}
+.food b{font-size:20px;text-transform:capitalize}
+.food .arrow{color:var(--muted)}
+.food .bl{font-weight:700;color:var(--blue)}
+.food .heF{font-size:22px;direction:rtl}
+.food small{flex-basis:100%;color:var(--muted);font-size:14px}
+.empty{color:var(--muted)}
+.finder{margin-top:16px}
+.finder .search input{font-size:17px;padding:12px 18px 12px 48px}
+#ff{margin-top:12px}
+#ff .food{background:#fff;color:#111a3a}
+#ff .food .bl{color:#1d3fbf}
+#ff .food small{color:#55607f}
+
+/* occasion page */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px);scrollbar-width:none}
+.tab{flex:none;border:0;background:none;color:var(--muted);font:600 16px Assistant,sans-serif;padding:14px 12px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:48px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.tab small{display:inline-block;margin-left:6px;font-size:13px;color:var(--blue)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:18px}
+h2{font:700 clamp(30px,4vw,42px)/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.02em;margin:0}
+.when{margin:6px 0 0;color:var(--muted)}
+.heT{font-size:clamp(28px,4vw,40px);font-weight:500;color:var(--blue);direction:rtl}
+.skip{background:var(--hi);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.player{display:flex;align-items:center;gap:12px;flex:1 1 280px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative}
+.track i{position:absolute;left:0;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.ptxt{font-size:14px;color:var(--muted);white-space:nowrap}
+.tog{display:flex;gap:16px;flex-wrap:wrap}
+.tog label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--blue)}
+.lines{list-style:none;margin:0;padding:0}
+.ln{padding:14px 0 16px;border-bottom:1px solid var(--line);text-align:center}
+.ln:last-child{border-bottom:0}
+.lh{padding:22px 0 0;text-align:center;font:700 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.il{direction:rtl;font-size:clamp(26px,3.2vw,34px);line-height:1.45;margin:0}
+.w{font:inherit;color:inherit;background:none;border:0;padding:0 4px;margin:0;border-radius:8px;cursor:pointer;line-height:inherit}
+.tr{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--blue)}
+.tw{cursor:pointer;border-radius:5px;padding:0 2px}
+.w.hv,.tw.hv,.w.on,.tw.on{background:var(--hi)}
+.en{margin:4px 0 0;font-size:17px}
+.hide-tr .tr,.hide-en .en{display:none}
+.why{margin:8px 0 0;max-width:40em}
+.more-v{margin-top:18px;color:var(--muted);font-size:15px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.next button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 16px Assistant,sans-serif;cursor:pointer;min-height:44px}
+.story{background:var(--soft)}
+.story h2{margin-bottom:6px}
+.story .sub{margin:0 0 20px;color:var(--muted);max-width:40em}
+.tl{list-style:none;margin:0;padding:0;max-width:820px}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .yr{font:700 22px/1.2 "Frank Ruhl Libre",serif;color:var(--blue);white-space:nowrap}
+.tl h3{margin:0;font-size:18px}
+.tl p{margin:2px 0 0}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* word popover */
+.pop{position:absolute;z-index:20;width:340px;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #0b123033;padding:16px 18px 14px;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s;pointer-events:none}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop.sheet{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));max-height:75vh;overflow:auto}
+.pop .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:50%}
+.pf{font-size:36px;line-height:1.2;direction:rtl;text-align:right;margin:0 36px 0 0}
+.pt{color:var(--blue);font-weight:600;margin:2px 0 0}
+.pg{font-size:20px;font-weight:700;margin:6px 0 0}
+.pd{font-size:15px;color:var(--muted);margin:2px 0 0}
+.deeper{margin-top:12px;border:0;background:var(--soft);color:var(--blue);font:600 15px Assistant,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.dd{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pop.deep .dd{display:block}
+.pop.deep .deeper{display:none}
+.row{margin:0 0 10px}
+.row b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.parts{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin-top:4px}
+.parts span{background:var(--soft);border-radius:8px;padding:2px 8px;direction:ltr;font-size:14px}
+.parts span .he{font-size:19px;margin-right:4px}
+.also a{color:var(--blue);cursor:pointer;text-decoration:underline;margin-right:10px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.w{padding:0 2px}.tr{font-size:17px}.ri .heR{font-size:20px}}
