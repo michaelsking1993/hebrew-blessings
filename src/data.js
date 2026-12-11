@@ -46,7 +46,7 @@ const B = {
     ...BA, [["asher", "kidshanu", "bemitzvotav"], "who made us holy with His commandments"],
     [["vetzivanu", "lehadlik", "ner", "shel", "shabbat"], "and commanded us to light the Shabbat light."]]},
   "children": {name: "Blessing the children", he: "בִּרְכַּת הַבָּנִים", tr: "Birkat habanim", tags: "kids son daughter baby child priestly blessing friday night shabbos",
-    when: "Friday night, before Kiddush. Hands on the child's head.", why: "Parents bless each child, then everyone gets the blessing the priests gave the people in the Temple. Babies get it too, often while being held.", lines: [
+    when: "Friday night, before Kiddush. Hands on the child's head.", why: "Parents bless each of their children: a first line for a son or for a daughter, then, for every child, the blessing the priests gave the people in the Temple. Babies get it too, often while being held, and many families bless grown children who are home.", lines: [
     {h: "For a son"},
     [["yesimcha", "elohim", "kefrayim", "vechimnasheh"], "May God make you like Ephraim and Menashe."],
     {h: "For a daughter"},
